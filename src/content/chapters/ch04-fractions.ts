@@ -4,19 +4,22 @@ import type { ChapterContent } from '../../lib/types'
 
 const meta = getChapter(4)!
 
+var b = Math.floor(Math.random() * 10) + 2;
+var a = Math.floor(Math.random() * (b-1)) + 1;
+
 export const chapter04: ChapterContent = {
   meta,
   theory: {
     goal: 'Use fractions fluently: write them in simplest form, move between mixed numbers and improper fractions, and calculate with all four operations, including fractions of amounts.',
     youNeedFirst: [
       'Times tables up to $12 \\times 12$',
-      'Finding a highest common factor (HCF)',
+      `Finding a highest common factor (HCF)`,
       'The idea that a fraction is a part of a whole',
     ],
     keyFacts: [
       {
-        title: 'Equivalent fractions',
-        body: 'Multiply or divide the numerator and the denominator by the **same** number. $\\dfrac{2}{5} = \\dfrac{4}{10} = \\dfrac{8}{20}$.',
+        title: 'Equivalent fractions', 
+        body: `Multiply or divide the numerator and the denominator by the **same** number. $\\dfrac{${a}}{${b}} = \\dfrac{${2*a}}{${2*b}} = \\dfrac{${4*a}}{${4*b}}$.`,
       },
       {
         title: 'Simplest form',
