@@ -7,6 +7,17 @@ const meta = getChapter(4)!
 var b = Math.floor(Math.random() * 10) + 2;
 var a = Math.floor(Math.random() * (b-1)) + 1;
 
+/* Simplest_Form */
+var HCF = Math.floor(Math.random() * 6) + 2;
+var d = Math.floor(Math.random() * 6) + 2;
+var c = Math.floor(Math.random() * (d-1)) + 1;
+
+if (d%c == 0){
+  HCF *= c;
+  c = 1;
+  d /= c;
+}
+
 export const chapter04: ChapterContent = {
   meta,
   theory: {
@@ -23,7 +34,7 @@ export const chapter04: ChapterContent = {
       },
       {
         title: 'Simplest form',
-        body: 'Divide both parts by the HCF. $\\dfrac{18}{24} = \\dfrac{3}{4}$ because the HCF of 18 and 24 is 6.',
+        body: `Divide both parts by the HCF. $\\dfrac{${HCF*c}}{${HCF*d}} = \\dfrac{${c}}{${d}}$ because the HCF of ${HCF*c} and ${HCF*d} is ${HCF}.`,
       },
       {
         title: 'Mixed and improper',
