@@ -24,7 +24,7 @@ export const chapter05: ChapterContent = {
       },
       {
         title: 'Percentage Increase',
-        body: 'A $12\\%$ increase uses $\\times 1.12$.  New value $= \\text{original} \\times \\text{multiplier}$.',
+        body: 'A $12\\%$ increase uses $\\times 1.12$.  New value $= \\text{original} \\times \\text{(} 1 + \\dfrac{multiplier}{100} \\text{)}$.',
       },
       {
         title: 'Percentage Decrease',
