@@ -23,8 +23,12 @@ export const chapter05: ChapterContent = {
         body: '$10\\%$ is $\\div 10$, $5\\%$ is half of $10\\%$, $1\\%$ is $\\div 100$. Build other percentages from these.',
       },
       {
-        title: 'Increase and decrease multipliers',
-        body: 'A $12\\%$ increase uses $\\times 1.12$. A $12\\%$ decrease uses $\\times 0.88$. New value $= \\text{original} \\times \\text{multiplier}$.',
+        title: 'Percentage Increase',
+        body: 'A $12\\%$ increase uses $\\times 1.12$.  New value $= \\text{original} \\times \\text{multiplier}$.',
+      },
+      {
+        title: 'Percentage Decrease',
+        body: `A $12\\%$ decrease uses $\\times 0.88$. New value $= \\text{original} \\times \\text{multiplier}$.`,
       },
       {
         title: 'Express as a percentage',
