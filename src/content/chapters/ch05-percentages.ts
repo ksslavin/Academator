@@ -4,6 +4,9 @@ import type { ChapterContent } from '../../lib/types'
 
 const meta = getChapter(5)!
 
+var a = Math.floor(Math.random() * 100) + 1;
+var b = (Math.floor(Math.random() * 20) + 1)*5;
+
 export const chapter05: ChapterContent = {
   meta,
   theory: {
@@ -16,7 +19,7 @@ export const chapter05: ChapterContent = {
     keyFacts: [
       {
         title: 'Percent means out of 100',
-        body: '$35\\% = \\dfrac{35}{100} = 0.35$. To find $35\\%$ of 80, calculate $0.35 \\times 80 = 28$.',
+        body: `$${a}\\% = \\dfrac{${a}}{100} = ${a/100}$. To find $${a}\\%$ of $${b}$, calculate $${a/100} \\times ${b} = ${ Number((a/100 * b).toFixed(3)) }$.`,
       },
       {
         title: 'Simple percentages first',
