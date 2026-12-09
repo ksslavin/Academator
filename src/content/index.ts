@@ -1,4 +1,5 @@
 import { CHAPTERS } from './catalog'
+import { chapter03 } from './chapters/ch03-factors'
 import { chapter04 } from './chapters/ch04-fractions'
 import { chapter05 } from './chapters/ch05-percentages'
 import { chapter11 } from './chapters/ch11-linear-equations'
@@ -7,7 +8,9 @@ import { EXAMS, getExam, listExams } from './exams'
 import { groupMockA } from './mocks/group-a'
 import type { ChapterContent, MockPaper } from '../lib/types'
 
+
 const LIVE: Record<number, ChapterContent> = {
+  3: chapter03,
   4: chapter04,
   5: chapter05,
   11: chapter11,

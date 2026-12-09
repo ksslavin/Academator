@@ -45,7 +45,7 @@ export const BOOKS: BookMeta[] = [
   },
 ]
 
-const LIVE = new Set([4, 5, 11, 17])
+const LIVE = new Set([3, 4, 5, 11, 17])
 
 type Draft = {
   id: number
