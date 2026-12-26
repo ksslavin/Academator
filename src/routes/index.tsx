@@ -59,7 +59,7 @@ function Home() {
           <Pill tone={state.tier === 'H' ? 'h' : 'f'}>
             {state.tier === 'H' ? 'Higher tier' : 'Foundation tier'}
           </Pill>
-          <Pill>Part 1 · Chapters 1–5 live</Pill>
+          <Pill>Chapters 1–7 live</Pill>
         </div>
       </header>
 
@@ -93,7 +93,7 @@ function Home() {
             <>
               <h2 className="mt-1 font-serif text-2xl">Start with Fractions</h2>
               <p className="mt-1 text-sm text-slate-600">
-                Chapters 1–5 are fully live. Work theory, then practice, then the lesson test.
+                Chapters 1–7 are fully live. Work theory, then practice, then the lesson test.
               </p>
               {startChapter && startLesson ? (
                 <Link
