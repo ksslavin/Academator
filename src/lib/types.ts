@@ -89,6 +89,8 @@ export type Question = {
   spec?: AnswerSpec
   parts?: QuestionPart[]
   solution?: string[]
+  hint?: string
+  calculator?: CalculatorMode
   ao?: AssessmentObjective
   chapter?: number
 }

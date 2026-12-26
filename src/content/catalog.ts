@@ -69,7 +69,7 @@ const DRAFTS: ChapterDraft[] = [
       {
         title: 'Factors, multiples, HCF & LCM',
         blurb: 'Prime factors, highest common factor and lowest common multiple.',
-        skills: ['HCF and LCM', 'Primes'],
+        skills: ['Factors and multiples', 'Primes', 'Prime factorisation', 'HCF and LCM'],
       },
       {
         title: 'Powers & indices',
