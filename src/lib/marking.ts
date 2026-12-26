@@ -12,23 +12,39 @@ function gcd(a: number, b: number): number {
   return x || 1
 }
 
-function parseMixedFraction(raw: string): { num: number; den: number } | null {
+type ParsedFraction = {
+  num: number
+  den: number
+  mixed: boolean
+  whole: number
+  fracNum: number
+  fracDen: number
+}
+
+function parseMixedFraction(raw: string): ParsedFraction | null {
   const text = raw.trim().replace(/,/g, '')
-  const mixed = text.match(/^(-?\d+)\s+(\d+)\s*\/\s*(\d+)$/)
+  const mixed = text.match(/^(-?\d+)\s+(\d+)\s*\/\s*(-?\d+)$/)
   if (mixed) {
     const whole = Number(mixed[1])
-    const num = Number(mixed[2])
-    const den = Number(mixed[3])
-    if (!den) return null
+    const fracNum = Number(mixed[2])
+    const fracDen = Number(mixed[3])
+    if (!fracDen) return null
     const sign = whole < 0 ? -1 : 1
-    return { num: sign * (Math.abs(whole) * den + num), den }
+    return {
+      num: sign * (Math.abs(whole) * fracDen + fracNum),
+      den: fracDen,
+      mixed: true,
+      whole,
+      fracNum,
+      fracDen,
+    }
   }
   const frac = text.match(/^(-?\d+)\s*\/\s*(-?\d+)$/)
   if (frac) {
     const num = Number(frac[1])
     const den = Number(frac[2])
     if (!den) return null
-    return { num, den }
+    return { num, den, mixed: false, whole: 0, fracNum: num, fracDen: den }
   }
   return null
 }
@@ -56,6 +72,58 @@ export function normaliseNumeric(value: string): string {
   return stripDecor(value).toLowerCase()
 }
 
+function isIntegerString(value: string): boolean {
+  return /^-?\d+$/.test(value)
+}
+
+function isNumericRatio(value: string): boolean {
+  const parts = value.split(':').map((part) => part.trim())
+  return parts.length > 1 && parts.every((part) => part.length > 0)
+}
+
+function isSimplestRatio(value: string): boolean {
+  if (!isNumericRatio(value)) return false
+  const parts = value.split(':').map((part) => part.trim())
+  const ints = parts.map((part) => Number(part))
+  if (ints.some((part) => !Number.isInteger(part))) return false
+  const divisor = ints.reduce((acc, part) => gcd(acc, part), 0)
+  return divisor === 1
+}
+
+function isSimplestFractionWriting(parsed: ParsedFraction): boolean {
+  if (parsed.den <= 0) return false
+  if (parsed.mixed) {
+    if (parsed.fracDen <= 0) return false
+    if (parsed.fracNum <= 0 || parsed.fracNum >= parsed.fracDen) return false
+    return gcd(parsed.fracNum, parsed.fracDen) === 1
+  }
+  return gcd(parsed.num, parsed.den) === 1
+}
+
+function expectedNeedsSimplestNumericForm(expected: string): boolean {
+  const text = normaliseNumeric(expected)
+  if (isNumericRatio(text)) return true
+  if (isIntegerString(text)) return true
+  return parseMixedFraction(text) !== null
+}
+
+function userAnswerInSimplestForm(user: string, expected: string): boolean {
+  const a = normaliseNumeric(user)
+  const b = normaliseNumeric(expected)
+  if (!a) return false
+  if (isNumericRatio(b) || isNumericRatio(a)) {
+    return isSimplestRatio(a)
+  }
+  if (isIntegerString(a)) return true
+  const parsed = parseMixedFraction(a)
+  if (!parsed) return false
+  return isSimplestFractionWriting(parsed)
+}
+
+function fractionsMatchExactly(fracA: ParsedFraction, fracB: ParsedFraction): boolean {
+  return fracA.num === fracB.num && fracA.den === fracB.den
+}
+
 function numericEqual(
   user: string,
   expected: string,
@@ -77,14 +145,12 @@ function numericEqual(
   const fracB = parseMixedFraction(b)
   if (fracA && fracB) {
     if (exact) {
-      const gA = gcd(fracA.num, fracA.den)
-      const gB = gcd(fracB.num, fracB.den)
-      return fracA.num / gA === fracB.num / gB && fracA.den / gA === fracB.den / gB
+      return fractionsMatchExactly(fracA, fracB)
     }
     return fracA.num * fracB.den === fracB.num * fracA.den
   }
 
-  const asNumber = (input: string, fraction: { num: number; den: number } | null) => {
+  const asNumber = (input: string, fraction: ParsedFraction | null) => {
     if (fraction) return fraction.num / fraction.den
     const sci = parseScientific(input)
     if (sci !== null && Number.isFinite(sci)) return sci
@@ -104,17 +170,29 @@ function numericEqual(
   return Math.abs(nA - nB) <= tolerance + 1e-9
 }
 
+function matchesSpecValue(user: string, spec: Extract<AnswerSpec, { kind: 'numeric' }>): boolean {
+  const simplest = Boolean(spec.simplestForm) && expectedNeedsSimplestNumericForm(spec.answer)
+  if (simplest && !userAnswerInSimplestForm(user, spec.answer)) {
+    return false
+  }
+  const exact = Boolean(spec.exact) || simplest
+  if (numericEqual(user, spec.answer, spec.tolerance ?? 0, exact)) {
+    return true
+  }
+  return (spec.accepted ?? []).some((alt) => {
+    if (simplest && expectedNeedsSimplestNumericForm(alt) && !userAnswerInSimplestForm(user, alt)) {
+      return false
+    }
+    return numericEqual(user, alt, spec.tolerance ?? 0, exact)
+  })
+}
+
 export function markSpec(user: string, spec: AnswerSpec): boolean {
   if (spec.kind === 'mc') {
     const index = Number(user)
     return index === spec.correctIndex
   }
-  if (numericEqual(user, spec.answer, spec.tolerance ?? 0, spec.exact ?? false)) {
-    return true
-  }
-  return (spec.accepted ?? []).some((alt) =>
-    numericEqual(user, alt, spec.tolerance ?? 0, spec.exact ?? false),
-  )
+  return matchesSpecValue(user, spec)
 }
 
 export function markQuestion(

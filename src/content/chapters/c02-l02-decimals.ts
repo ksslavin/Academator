@@ -146,6 +146,7 @@ export const lessonC02L02: LessonContent = {
       prompt: 'Write $0.35$ as a fraction in simplest form.',
       marks: 1,
       answer: '7/20',
+      simplestForm: true,
       placeholder: 'e.g. 7/20',
       solution: ['$0.35 = \\dfrac{35}{100} = \\dfrac{7}{20}$.'],
     }),
@@ -168,6 +169,7 @@ export const lessonC02L02: LessonContent = {
       prompt: 'Write $45\\%$ as a fraction in simplest form.',
       marks: 1,
       answer: '9/20',
+      simplestForm: true,
       placeholder: 'e.g. 9/20',
       solution: ['$45\\% = \\dfrac{45}{100} = \\dfrac{9}{20}$.'],
     }),
@@ -251,6 +253,7 @@ export const lessonC02L02: LessonContent = {
       prompt: 'Write $0.\\overline{4}$ as a fraction in simplest form.',
       marks: 2,
       answer: '4/9',
+      simplestForm: true,
       placeholder: 'e.g. 4/9',
       solution: [
         'Let $x = 0.444\\ldots$, so $10x = 4.444\\ldots$',
@@ -266,6 +269,7 @@ export const lessonC02L02: LessonContent = {
       prompt: 'Write $0.\\overline{18}$ as a fraction in simplest form.',
       marks: 3,
       answer: '2/11',
+      simplestForm: true,
       placeholder: 'e.g. 2/11',
       solution: [
         'Let $x = 0.1818\\ldots$, so $100x = 18.1818\\ldots$',
@@ -281,6 +285,7 @@ export const lessonC02L02: LessonContent = {
       prompt: 'Write $0.2\\overline{7}$ as a fraction in simplest form.',
       marks: 3,
       answer: '5/18',
+      simplestForm: true,
       placeholder: 'e.g. 5/18',
       solution: [
         'Let $x = 0.2777\\ldots$, so $10x = 2.777\\ldots$ and $100x = 27.777\\ldots$',
@@ -336,6 +341,7 @@ export const lessonC02L02: LessonContent = {
         prompt: 'Write $0.16$ as a fraction in simplest form.',
         marks: 2,
         answer: '4/25',
+        simplestForm: true,
         placeholder: 'e.g. 4/25',
         solution: ['$0.16 = \\dfrac{16}{100} = \\dfrac{4}{25}$.'],
       }),
@@ -391,6 +397,7 @@ export const lessonC02L02: LessonContent = {
         prompt: 'Write $0.\\overline{6}$ as a fraction in simplest form.',
         marks: 2,
         answer: '2/3',
+        simplestForm: true,
         placeholder: 'e.g. 2/3',
         solution: ['Let $x = 0.666\\ldots$, so $10x = 6.666\\ldots$ and $9x = 6$.', '$x = \\dfrac{6}{9} = \\dfrac{2}{3}$.'],
       }),
@@ -402,6 +409,7 @@ export const lessonC02L02: LessonContent = {
         prompt: 'Write $0.\\overline{36}$ as a fraction in simplest form.',
         marks: 3,
         answer: '4/11',
+        simplestForm: true,
         placeholder: 'e.g. 4/11',
         solution: [
           'Let $x = 0.3636\\ldots$, so $100x = 36.3636\\ldots$ and $99x = 36$.',

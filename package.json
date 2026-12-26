@@ -10,7 +10,8 @@
     "generate-routes": "tsr generate",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0 --port 8080 --strictPort",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild tests/marking.test.ts --bundle --platform=node --format=esm --outfile=/tmp/academator-marking.test.mjs && node --test /tmp/academator-marking.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.18",

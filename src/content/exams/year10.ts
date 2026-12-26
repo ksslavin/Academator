@@ -346,6 +346,7 @@ const paper2 = [
         prompt: 'Write $0.375$ as a fraction in its lowest terms.',
         marks: 2,
         answer: '3/8',
+        simplestForm: true,
         solution: ['$0.375 = \\dfrac{375}{1000} = \\dfrac{3}{8}$.'],
       },
     ],
