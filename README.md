@@ -22,6 +22,20 @@ npm run build
 npm run preview
 ```
 
+## Deploy on Netlify
+
+The app is set up for Netlify’s free tier with `@netlify/vite-plugin-tanstack-start`. Server-side rendering runs as a Netlify Function (the default target). `netlify.toml` is the source of truth for Git deploys:
+
+- Build command: `npm run build`
+- Publish directory: `dist/client`
+- Node.js: `22`
+
+Connect `ksslavin/Academator` to Netlify and deploy from `main`. Leave the dashboard build settings empty or matching `netlify.toml`; the file overrides UI values. No extra redirects or function settings are required in the Netlify UI.
+
+Netlify Server (`netlify({ target: 'server' })`) is a paid, credit-based option and is not used here.
+
+Local `npm run dev` still listens on `http://0.0.0.0:8080`. The Netlify plugin emulates Functions in Vite; edge-function emulation is turned off because this app does not use edge functions.
+
 ## Curriculum map
 
 The practice book is organised as **4 parts, 18 chapters and 80 lessons**.
