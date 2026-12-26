@@ -94,6 +94,7 @@ export const chapter17: LessonContent = {
       prompt: 'Simplify $18 : 24$. Write your answer as $a:b$.',
       marks: 1,
       answer: '3:4',
+      simplestForm: true,
       placeholder: 'e.g. 3:4',
       solution: ['HCF is 6. $18 \\div 6 = 3$ and $24 \\div 6 = 4$.'],
     }),
@@ -103,6 +104,7 @@ export const chapter17: LessonContent = {
       prompt: 'Simplify $80\\text{ cm} : 2\\text{ m}$. Write $a:b$ in centimetres.',
       marks: 2,
       answer: '2:5',
+      simplestForm: true,
       solution: ['$2\\text{ m} = 200\\text{ cm}$. $80 : 200 = 2 : 5$.'],
     }),
     numeric({
@@ -210,6 +212,7 @@ export const chapter17: LessonContent = {
       prompt: '$A : B = 2 : 3$ and $B : C = 4 : 5$. Find $A : C$ in simplest form. Write $a:b$.',
       marks: 3,
       answer: '8:15',
+      simplestForm: true,
       solution: [
         'Make $B$ equal. LCM of 3 and 4 is 12.',
         '$A : B = 8 : 12$ and $B : C = 12 : 15$.',
@@ -223,6 +226,7 @@ export const chapter17: LessonContent = {
       prompt: 'Metal : wood $= 3 : 5$ and wood : plastic $= 2 : 1$. Find metal : plastic in simplest form. Write $a:b$.',
       marks: 3,
       answer: '6:5',
+      simplestForm: true,
       solution: [
         'Wood LCM of 5 and 2 is 10.',
         'Metal : wood $= 6 : 10$, wood : plastic $= 10 : 5$.',
@@ -259,6 +263,7 @@ export const chapter17: LessonContent = {
         prompt: 'Simplify $21 : 35$. Write $a:b$.',
         marks: 1,
         answer: '3:5',
+        simplestForm: true,
         solution: ['HCF 7: $3 : 5$.'],
       }),
       numeric({
@@ -291,6 +296,7 @@ export const chapter17: LessonContent = {
         prompt: 'Write $50\\text{ cm} : 2\\text{ m}$ in simplest form as $a:b$.',
         marks: 2,
         answer: '1:4',
+        simplestForm: true,
         solution: ['$2\\text{ m} = 200\\text{ cm}$. $50 : 200 = 1 : 4$.'],
       }),
       numeric({
@@ -316,6 +322,7 @@ export const chapter17: LessonContent = {
         prompt: '$P : Q = 3 : 4$ and $Q : R = 5 : 2$. Find $P : R$ as $a:b$ in simplest form.',
         marks: 3,
         answer: '15:8',
+        simplestForm: true,
         solution: [
           'Q LCM of 4 and 5 is 20.',
           '$P : Q = 15 : 20$, $Q : R = 20 : 8$.',

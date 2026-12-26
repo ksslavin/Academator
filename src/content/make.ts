@@ -18,6 +18,7 @@ export function numeric(
     accepted?: string[]
     tolerance?: number
     exact?: boolean
+    simplestForm?: boolean
     placeholder?: string
     solution: string[]
   },
@@ -38,6 +39,7 @@ export function numeric(
       accepted: options.accepted,
       tolerance: options.tolerance,
       exact: options.exact,
+      simplestForm: options.simplestForm,
       placeholder: options.placeholder,
     },
     solution: options.solution,
@@ -79,6 +81,7 @@ export function multi(
         accepted?: string[]
         tolerance?: number
         exact?: boolean
+        simplestForm?: boolean
         placeholder?: string
         choices?: string[]
         correctIndex?: number
@@ -112,6 +115,7 @@ export function multi(
         accepted: part.accepted,
         tolerance: part.tolerance,
         exact: part.exact,
+        simplestForm: part.simplestForm,
         placeholder: part.placeholder,
       },
       solution: part.solution,

@@ -140,6 +140,7 @@ const paper1 = [
         marks: 2,
         answer: '6:5',
         accepted: ['6 : 5'],
+        simplestForm: true,
         solution: ['Blue doubles from 3 parts to 6 parts. Ratio $6:5$.'],
       },
     ],
@@ -580,6 +581,7 @@ const paper2 = [
     prompt: 'Write $37.5\\%$ as a fraction in its lowest terms.',
     marks: 2,
     answer: '3/8',
+    simplestForm: true,
     solution: ['$37.5\\% = \\dfrac{375}{1000} = \\dfrac{3}{8}$.'],
   }),
   numeric({

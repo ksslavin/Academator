@@ -56,6 +56,7 @@ export type NumericSpec = {
   accepted?: string[]
   tolerance?: number
   exact?: boolean
+  simplestForm?: boolean
   placeholder?: string
 }
 

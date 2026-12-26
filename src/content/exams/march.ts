@@ -127,6 +127,7 @@ const paper1 = [
         marks: 2,
         answer: '3:7',
         accepted: ['3 : 7'],
+        simplestForm: true,
         solution: ['Sugar is now $150\\,\\text{g}$. $150:350 = 3:7$.'],
       },
     ],
@@ -161,7 +162,7 @@ const paper1 = [
       'A card is taken from a 52-card pack. What is the probability it is a heart or an ace? Give your answer as a fraction in its lowest terms.',
     marks: 3,
     answer: '4/13',
-    accepted: ['16/52'],
+    simplestForm: true,
     solution: [
       '13 hearts and 4 aces, but the ace of hearts is counted twice, so $13+4-1=16$ cards.',
       '$\\dfrac{16}{52} = \\dfrac{4}{13}$.',
@@ -294,6 +295,7 @@ const paper1 = [
     prompt: 'Write $0.2$ as a fraction in its lowest terms.',
     marks: 1,
     answer: '1/5',
+    simplestForm: true,
     solution: ['$0.2 = \\dfrac{1}{5}$.'],
   }),
   numeric({
@@ -541,6 +543,7 @@ const paper2 = [
     prompt: 'Write $0.16$ as a fraction in its lowest terms.',
     marks: 2,
     answer: '4/25',
+    simplestForm: true,
     solution: ['$0.16 = \\dfrac{16}{100} = \\dfrac{4}{25}$.'],
   }),
   numeric({

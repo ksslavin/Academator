@@ -112,6 +112,7 @@ export const chapter04: LessonContent = {
       prompt: 'Write $\\dfrac{42}{56}$ in its simplest form.',
       marks: 1,
       answer: '3/4',
+      simplestForm: true,
       placeholder: 'e.g. 3/4',
       solution: ['HCF of 42 and 56 is 14.', '$42 \\div 14 = 3$ and $56 \\div 14 = 4$, so $\\dfrac{3}{4}$.'],
     }),
@@ -148,6 +149,7 @@ export const chapter04: LessonContent = {
       prompt: 'Work out $\\dfrac{2}{5} + \\dfrac{1}{4}$. Give your answer in simplest form.',
       marks: 2,
       answer: '13/20',
+      simplestForm: true,
       solution: ['Common denominator 20: $\\dfrac{8}{20} + \\dfrac{5}{20} = \\dfrac{13}{20}$.'],
     }),
     numeric({
@@ -165,6 +167,7 @@ export const chapter04: LessonContent = {
       prompt: 'Work out $\\dfrac{3}{4} \\times \\dfrac{8}{9}$. Give the answer in simplest form.',
       marks: 2,
       answer: '2/3',
+      simplestForm: true,
       solution: ['$\\dfrac{3 \\times 8}{4 \\times 9} = \\dfrac{24}{36} = \\dfrac{2}{3}$.', 'Or cancel 4 and 8, then 3 and 9.'],
     }),
     numeric({
@@ -227,7 +230,7 @@ export const chapter04: LessonContent = {
       prompt: 'A cake is cut into 12 equal slices. Priya eats $\\dfrac{1}{4}$ of the cake and Omar eats 3 slices. What fraction of the cake is left? Give your answer in simplest form.',
       marks: 2,
       answer: '1/2',
-      accepted: ['6/12'],
+      simplestForm: true,
       solution: [
         'Priya eats $\\dfrac{1}{4} = \\dfrac{3}{12}$. Omar eats 3 slices $= \\dfrac{3}{12}$.',
         'Eaten: $\\dfrac{6}{12}$. Left: $\\dfrac{6}{12} = \\dfrac{1}{2}$.',
@@ -240,6 +243,7 @@ export const chapter04: LessonContent = {
       prompt: 'Work out $\\dfrac{2}{3} \\div \\dfrac{4}{5} \\times \\dfrac{3}{8}$. Give your answer in simplest form.',
       marks: 3,
       answer: '5/16',
+      simplestForm: true,
       solution: [
         '$\\dfrac{2}{3} \\times \\dfrac{5}{4} \\times \\dfrac{3}{8} = \\dfrac{2 \\times 5 \\times 3}{3 \\times 4 \\times 8}$.',
         'Cancel a 3: $\\dfrac{2 \\times 5}{4 \\times 8} = \\dfrac{10}{32} = \\dfrac{5}{16}$.',
@@ -291,6 +295,7 @@ export const chapter04: LessonContent = {
         prompt: 'Simplify $\\dfrac{36}{60}$.',
         marks: 1,
         answer: '3/5',
+        simplestForm: true,
         solution: ['HCF is 12: $\\dfrac{36}{60} = \\dfrac{3}{5}$.'],
       }),
       numeric({
@@ -348,7 +353,8 @@ export const chapter04: LessonContent = {
         prompt: 'Work out $3\\dfrac{1}{6} - 1\\dfrac{2}{3}$. Give your answer as a mixed number or improper fraction in simplest form.',
         marks: 3,
         answer: '3/2',
-        accepted: ['1 1/2', '1.5'],
+        accepted: ['1 1/2'],
+        simplestForm: true,
         solution: [
           '$\\dfrac{19}{6} - \\dfrac{5}{3} = \\dfrac{19}{6} - \\dfrac{10}{6} = \\dfrac{9}{6} = \\dfrac{3}{2}$.',
         ],
