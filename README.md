@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–5 are fully live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–5, 8 and 9 are fully live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -83,6 +83,15 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 5 Graphs | Real-life graphs & rates of change | 1 |
 | 5 Graphs | Quadratic graphs | 1 |
 | 5 Graphs | Cubic & reciprocal graphs | 1 |
+| 8 Area & volume | Perimeter, 2D area & circles | 2 |
+| 8 Area & volume | Surface area of prisms & cylinders | 2 |
+| 8 Area & volume | Volume of prisms & cylinders | 2 |
+| 8 Area & volume | Cones, spheres & pyramids (Higher) | 2 |
+| 8 Area & volume | Bounds & accuracy (Higher) | 2 |
+| 9 Transformations & constructions | Translations, reflections & rotations | 2 |
+| 9 Transformations & constructions | Enlargements & combined transformations | 2 |
+| 9 Transformations & constructions | Ruler-and-compass constructions | 2 |
+| 9 Transformations & constructions | Loci, scale drawings & maps | 2 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 

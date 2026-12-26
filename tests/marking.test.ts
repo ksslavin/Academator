@@ -132,7 +132,7 @@ describe('content audit for simplest-form flags', () => {
 
   function collectSpecs() {
     const rows: Array<{ id: string; prompt: string; spec: NumericSpec }> = []
-    for (let chapterId = 1; chapterId <= 5; chapterId += 1) {
+    for (let chapterId = 1; chapterId <= 9; chapterId += 1) {
       for (const lesson of liveLessonsForChapter(chapterId)) {
         for (const question of [...lesson.practice, ...lesson.test.questions]) {
           for (const part of flattenParts(question)) {
