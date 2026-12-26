@@ -9,11 +9,13 @@ export function ResultsView({
   result,
   questions,
   theorySlug,
+  lessonSlug,
 }: {
   title: string
   result: AttemptResult
   questions: Question[]
   theorySlug?: string
+  lessonSlug?: string
 }) {
   return (
     <div className="space-y-5">
@@ -45,9 +47,17 @@ export function ResultsView({
             />
           ))}
         </div>
-        {theorySlug ? (
+        {theorySlug && lessonSlug ? (
           <Link
-            to="/chapters/$slug/theory"
+            to="/chapters/$slug/$lessonSlug/theory"
+            params={{ slug: theorySlug, lessonSlug }}
+            className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-teal-800"
+          >
+            Review the theory for these skills
+          </Link>
+        ) : theorySlug ? (
+          <Link
+            to="/chapters/$slug"
             params={{ slug: theorySlug }}
             className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-teal-800"
           >

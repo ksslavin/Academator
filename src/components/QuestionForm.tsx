@@ -25,6 +25,11 @@ export function QuestionPrompt({
         <Pill>{question.marks} mark{question.marks === 1 ? '' : 's'}</Pill>
         {question.tier !== 'both' ? <Pill tone={question.tier === 'H' ? 'h' : 'f'}>{question.tier}</Pill> : null}
         {question.ao ? <Pill tone="muted">AO{question.ao}</Pill> : null}
+        {question.calculator ? (
+          <Pill tone={question.calculator === 'non-calc' ? 'lock' : 'live'}>
+            {question.calculator === 'non-calc' ? 'Non-calculator' : 'Calculator'}
+          </Pill>
+        ) : null}
         <Pill tone="muted">{question.skill}</Pill>
       </div>
       <div className="text-lg leading-relaxed text-slate-900">
@@ -121,11 +126,24 @@ export function PracticeQuestion({
 }) {
   const [answers, setAnswers] = useState<Record<string, string>>(initial?.answers ?? {})
   const [marked, setMarked] = useState(Boolean(initial?.marked))
+  const [hintOpen, setHintOpen] = useState(false)
   const result = useMemo(() => (marked ? markQuestion(question, answers) : null), [answers, marked, question])
 
   return (
     <div className="space-y-5">
       <QuestionPrompt question={question} index={index} total={total} />
+      {question.hint && !marked ? (
+        <div className="space-y-2">
+          <SecondaryButton onClick={() => setHintOpen((open) => !open)}>
+            {hintOpen ? 'Hide hint' : 'Show hint'}
+          </SecondaryButton>
+          {hintOpen ? (
+            <p className="rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-950">
+              <MathText text={question.hint} />
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       <PartInputs
         question={question}
         answers={answers}

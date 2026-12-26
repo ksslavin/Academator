@@ -32,7 +32,7 @@ const paper1 = [
     id: 'y10p1-2',
     skill: 'Number facts',
     ao: 1,
-    chapter: 3,
+    chapter: 1,
     prompt: 'Work with directed numbers and factors.',
     parts: [
       {
@@ -57,7 +57,7 @@ const paper1 = [
     id: 'y10p1-3',
     skill: 'Fractions',
     ao: 1,
-    chapter: 4,
+    chapter: 2,
     prompt: 'Calculate with fractions.',
     parts: [
       {
@@ -83,7 +83,7 @@ const paper1 = [
     id: 'y10p1-4',
     skill: 'Indices',
     ao: 1,
-    chapter: 7,
+    chapter: 1,
     prompt: 'Simplify $2^3 \\times 2^4$. Give your answer as a power of 2, such as $2^7$.',
     marks: 2,
     answer: '2^7',
@@ -95,7 +95,7 @@ const paper1 = [
     id: 'y10p1-5',
     skill: 'Percentages',
     ao: 2,
-    chapter: 5,
+    chapter: 2,
     prompt: 'A club has 240 members.',
     parts: [
       {
@@ -120,7 +120,7 @@ const paper1 = [
     id: 'y10p1-6',
     skill: 'Ratio',
     ao: 2,
-    chapter: 17,
+    chapter: 2,
     prompt: '£210 is shared in the ratio $2 : 3 : 5$.',
     parts: [
       {
@@ -145,7 +145,7 @@ const paper1 = [
     id: 'y10p1-7',
     skill: 'Algebra',
     ao: 1,
-    chapter: 11,
+    chapter: 3,
     prompt: 'This question is about expressions and equations.',
     parts: [
       {
@@ -180,7 +180,7 @@ const paper1 = [
     id: 'y10p1-8',
     skill: 'Sequences',
     ao: 2,
-    chapter: 14,
+    chapter: 3,
     prompt: 'A linear sequence begins $5, 9, 13, 17, \\ldots$',
     parts: [
       {
@@ -206,7 +206,7 @@ const paper1 = [
     id: 'y10p1-9',
     skill: 'Angles',
     ao: 2,
-    chapter: 21,
+    chapter: 7,
     prompt:
       'An isosceles triangle has a vertex angle of $70^\\circ$. The two base angles are equal. Work out a base angle.',
     marks: 3,
@@ -221,7 +221,7 @@ const paper1 = [
     id: 'y10p1-10',
     skill: 'Area',
     ao: 3,
-    chapter: 23,
+    chapter: 8,
     prompt:
       'A rectangular card measures $10\\,\\text{cm}$ by $6\\,\\text{cm}$. A $4\\,\\text{cm}$ by $3\\,\\text{cm}$ rectangle is cut from one corner.',
     parts: [
@@ -247,7 +247,7 @@ const paper1 = [
     id: 'y10p1-11',
     skill: 'Proportion',
     ao: 3,
-    chapter: 18,
+    chapter: 2,
     prompt: 'A recipe for 8 people uses $360\\,\\text{g}$ of flour. How many grams are needed for 6 people?',
     marks: 3,
     answer: '270',
@@ -257,7 +257,7 @@ const paper1 = [
     id: 'y10p1-14',
     skill: 'Decimals',
     ao: 1,
-    chapter: 6,
+    chapter: 2,
     prompt: 'Work out $7.2 \\div 0.3$.',
     marks: 2,
     answer: '24',
@@ -267,7 +267,7 @@ const paper1 = [
     id: 'y10p1-15',
     skill: 'Expressions',
     ao: 1,
-    chapter: 9,
+    chapter: 3,
     prompt: 'Simplify $6x - 2x + 5$.',
     marks: 1,
     answer: '4x+5',
@@ -278,7 +278,7 @@ const paper1 = [
     id: 'y10p1-16',
     skill: 'FDP',
     ao: 1,
-    chapter: 6,
+    chapter: 2,
     prompt: 'Write $\\dfrac{1}{4}$ as a percentage.',
     marks: 1,
     answer: '25',
@@ -289,7 +289,7 @@ const paper1 = [
     id: 'y10p1-12',
     skill: 'Inequalities',
     ao: 1,
-    chapter: 13,
+    chapter: 6,
     tier: 'H',
     prompt: 'Solve $3x + 5 > 17$. Give the critical value that $x$ is greater than.',
     marks: 3,
@@ -300,7 +300,7 @@ const paper1 = [
     id: 'y10p1-13',
     skill: 'Simultaneous',
     ao: 2,
-    chapter: 16,
+    chapter: 6,
     tier: 'H',
     prompt: 'Solve the simultaneous equations $2x + y = 11$ and $x - y = 1$.',
     parts: [
@@ -329,7 +329,7 @@ const paper2 = [
     id: 'y10p2-1',
     skill: 'Decimals',
     ao: 1,
-    chapter: 6,
+    chapter: 2,
     prompt: 'Calculate with decimals and convert between forms.',
     parts: [
       {
@@ -354,7 +354,7 @@ const paper2 = [
     id: 'y10p2-2',
     skill: 'Reverse percentages',
     ao: 2,
-    chapter: 5,
+    chapter: 2,
     prompt:
       'After a $20\\%$ decrease, a coat costs £64. What was the original price, in pounds?',
     marks: 3,
@@ -365,7 +365,7 @@ const paper2 = [
     id: 'y10p2-3',
     skill: 'Compound interest',
     ao: 2,
-    chapter: 5,
+    chapter: 2,
     prompt:
       '£1250 is invested at $4\\%$ compound interest for 2 years. What is the value after 2 years, in pounds?',
     marks: 3,
@@ -378,7 +378,7 @@ const paper2 = [
     id: 'y10p2-4',
     skill: 'Compound measures',
     ao: 2,
-    chapter: 19,
+    chapter: 2,
     prompt: 'A cyclist travels $27\\,\\text{km}$ in 1 hour 30 minutes.',
     parts: [
       {
@@ -403,7 +403,7 @@ const paper2 = [
     id: 'y10p2-5',
     skill: 'Scale',
     ao: 2,
-    chapter: 20,
+    chapter: 9,
     prompt:
       'A map uses a scale of $1:25\\,000$. Two villages are $4.8\\,\\text{cm}$ apart on the map. How far apart are they in kilometres?',
     marks: 3,
@@ -417,7 +417,7 @@ const paper2 = [
     id: 'y10p2-6',
     skill: 'Formulae',
     ao: 1,
-    chapter: 12,
+    chapter: 3,
     prompt: 'The formula $v = u + at$ is used for motion in a straight line.',
     parts: [
       {
@@ -444,7 +444,7 @@ const paper2 = [
     id: 'y10p2-7',
     skill: 'Graphs',
     ao: 2,
-    chapter: 15,
+    chapter: 5,
     prompt: 'A straight line passes through $(0, 5)$ and $(4, 13)$. Find the gradient of the line.',
     marks: 3,
     answer: '2',
@@ -454,7 +454,7 @@ const paper2 = [
     id: 'y10p2-8',
     skill: 'Volume',
     ao: 2,
-    chapter: 23,
+    chapter: 8,
     prompt:
       'A triangular prism has a right-angled triangular cross-section with legs $5\\,\\text{cm}$ and $12\\,\\text{cm}$, and length $9\\,\\text{cm}$. Find the volume in cm$^3$.',
     marks: 4,
@@ -468,7 +468,7 @@ const paper2 = [
     id: 'y10p2-9',
     skill: 'Inverse proportion',
     ao: 2,
-    chapter: 18,
+    chapter: 2,
     prompt:
       '6 machines take 8 hours to complete a job. How many hours would 4 identical machines take, working at the same rate?',
     marks: 3,
@@ -479,7 +479,7 @@ const paper2 = [
     id: 'y10p2-10',
     skill: 'Density',
     ao: 3,
-    chapter: 19,
+    chapter: 2,
     prompt:
       'A metal block has mass $2.4\\,\\text{kg}$ and volume $300\\,\\text{cm}^3$. Find the density in g/cm$^3$.',
     marks: 4,
@@ -490,7 +490,7 @@ const paper2 = [
     id: 'y10p2-11',
     skill: 'Area problem',
     ao: 3,
-    chapter: 23,
+    chapter: 8,
     prompt:
       'A path $1.5\\,\\text{m}$ wide surrounds a rectangular lawn $12\\,\\text{m}$ by $8\\,\\text{m}$. Find the area of the path, in m$^2$.',
     marks: 4,
@@ -505,7 +505,7 @@ const paper2 = [
     id: 'y10p2-14',
     skill: 'Percentages',
     ao: 1,
-    chapter: 5,
+    chapter: 2,
     prompt: 'Work out $5\\%$ of 360.',
     marks: 2,
     answer: '18',
@@ -515,7 +515,7 @@ const paper2 = [
     id: 'y10p2-15',
     skill: 'Linear equations',
     ao: 1,
-    chapter: 11,
+    chapter: 3,
     prompt: 'Solve $x + 17 = 4x - 4$.',
     marks: 2,
     answer: '7',
@@ -525,7 +525,7 @@ const paper2 = [
     id: 'y10p2-12',
     skill: 'Standard form',
     ao: 1,
-    chapter: 8,
+    chapter: 1,
     tier: 'H',
     prompt:
       'Work out $(4.5 \\times 10^6) \\div (9 \\times 10^{-2})$. Give your answer in standard form.',
@@ -539,7 +539,7 @@ const paper2 = [
     id: 'y10p2-13',
     skill: 'Graphs',
     ao: 3,
-    chapter: 15,
+    chapter: 5,
     tier: 'H',
     prompt:
       'The line $y = 3x - 4$ crosses the $x$-axis. What is the $x$-coordinate of the intercept?',
@@ -554,9 +554,9 @@ const paper2 = [
 export const year10Exam: ExamMock = {
   id: 'year-10',
   title: 'Year 10 mock',
-  subtitle: 'Core Chapters 1–23 · Foundation + intro Higher',
+  subtitle: 'Core Chapters 1–9 · Foundation + intro Higher',
   focus:
-    'Two thinner papers on number, algebra, ratio and early geometry. Paper 1 is non-calculator; Paper 2 allows a calculator. Original questions written for this practice book.',
+    'Two thinner papers on Part 1 and Part 2 core: number, algebra, ratio and early geometry. Paper 1 is non-calculator; Paper 2 allows a calculator. Original questions written for this practice book.',
   stage: 'year10',
   papers: [
     {

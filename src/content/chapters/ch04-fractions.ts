@@ -1,8 +1,8 @@
-import { getChapter } from '../catalog'
+import { getLesson } from '../catalog'
 import { mc, multi, numeric } from '../make'
-import type { ChapterContent } from '../../lib/types'
+import type { LessonContent } from '../../lib/types'
 
-const meta = getChapter(4)!
+const meta = getLesson('c02-l01')!
 
 var b = Math.floor(Math.random() * 10) + 2;
 var a = Math.floor(Math.random() * (b-1)) + 1;
@@ -18,7 +18,7 @@ if (d%c == 0){
   d /= c;
 }
 
-export const chapter04: ChapterContent = {
+export const chapter04: LessonContent = {
   meta,
   theory: {
     goal: 'Use fractions fluently: write them in simplest form, move between mixed numbers and improper fractions, and calculate with all four operations, including fractions of amounts.',

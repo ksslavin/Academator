@@ -2,7 +2,7 @@
 
 Self-study web app for **England GCSE Maths 9–1** shared content (AQA / Edexcel / OCR). The repository and package name is **Academator**; the product name in the UI is **Practice Book: GCSE Maths**.
 
-The study pattern is short chapter → theory → worked example → practice → timed test. All theory and questions in this repo are original. The app does not host past papers and does not use Bond, CGP, Collins, Pearson, or exam-board wording.
+The study pattern is short lesson → theory → worked example → practice → timed test. All theory and questions in this repo are original. The app does not host past papers and does not use Bond, CGP, Collins, Pearson, or exam-board wording.
 
 Progress is stored in the browser (`localStorage`). There are no accounts.
 
@@ -22,37 +22,53 @@ npm run build
 npm run preview
 ```
 
+## Curriculum map
+
+The practice book is organised as **4 parts, 18 chapters and 80 lessons**.
+
+| Part | Title | Chapters |
+| --- | --- | --- |
+| 1 | Number, Proportion & Core Algebra | 1–5 |
+| 2 | Equations & Core Geometry | 6–9 |
+| 3 | Advanced Geometry & Non-Linear Graphs | 10–14 |
+| 4 | Vectors, Data & Probability | 15–18 |
+
+Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 11 and 12, appear when the Higher tier is selected.
+
 ## Phase A
 
-**Home** — continue last chapter, weak topics, next recommended test, Foundation / Higher switch.
+**Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — six books and all 30 chapter titles, with theory / practice / test bars. Wave 1 chapters are live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Wave 1 lessons are live; the rest are visible but locked.
 
-**Live chapters** (theory, 12–20 practice questions, 15–20 mark timed test):
+**Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
-| Ch | Title | Book |
+| Chapter | Lesson | Part |
 | --- | --- | --- |
-| 4 | Fractions | 1 Number |
-| 5 | Percentages (including reverse) | 1 Number |
-| 11 | Linear equations | 2 Algebra |
-| 17 | Ratio and sharing | 3 Ratio |
+| 1 Number | Factors, multiples, HCF & LCM | 1 |
+| 2 Fractions, ratio, percentages & multiplicative reasoning | Fractions | 1 |
+| 2 Fractions, ratio, percentages & multiplicative reasoning | Ratio & sharing | 1 |
+| 2 Fractions, ratio, percentages & multiplicative reasoning | Percentages, growth & decay | 1 |
+| 3 Algebra | Linear equations | 1 |
 
-Each live chapter has **Theory · Practice · Test** tabs. Practice marks instantly and shows a full solution. The chapter test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
+Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 
-**Progress** — 30-chapter heatmap plus mock history. **Formula sheet** is always available from the header, `/formulas`, and inside a timed paper.
+**Progress** — 18-chapter heatmap plus mock history. **Formula sheet** is always available from the header, `/formulas`, and inside a timed paper.
 
 Higher-only items are tagged `H` and hidden on Foundation.
 
+Existing local progress from the previous 30-chapter schema is migrated where it maps onto a live lesson. Stale chapter IDs are ignored so the app still loads.
+
 ## Phase C — exam engine
 
-The mocks hub is live. Each mock is sat as a **sequence of timed papers**. After the last paper you get a study grade-band estimate (1–3 / 4–5 / 6–7 / 8–9) and a question-by-question review (your answer, correct answer, solution). Sits are stored in local mock history.
+The mocks hub is live. Each mock is sat as a **sequence of timed papers**. After the last paper you get a study grade-band estimate (1–3 / 4–5 / 6–7 / 8–9) and a question-by-question review (your answer, correct answer, solution). Review links point at the matching chapter. Sits are stored in local mock history.
 
 | Mock | Shape | Coverage |
 | --- | --- | --- |
-| Group mock A | 1 × 45 min | Number, chapters 1–8 (from Phase A) |
-| Year 10 mock | 2 × 60 min | Core chapters 1–23 (Foundation + intro Higher) |
-| November mock | 3 × 90 min | Almost full spec (Y11 autumn) |
-| March mock | 3 × 90 min | Full 30-chapter spec (Y11 spring) |
+| Group mock A | 1 × 45 min | Part 1, chapters 1–5 |
+| Year 10 mock | 2 × 60 min | Core chapters 1–9 (Foundation + intro Higher) |
+| November mock | 3 × 90 min | Almost full 18-chapter spec (Y11 autumn) |
+| March mock | 3 × 90 min | Full 18-chapter spec (Y11 spring) |
 | Full GCSE mock | 3 × 90 min | Entire spec, filtered to the user's F/H tier |
 
 Paper rules match AQA/Edexcel shape:
@@ -65,19 +81,19 @@ Questions are **original** exam-style items tagged to topics/chapters. Papers ar
 
 Exam content lives under `src/content/exams/`.
 
-## Adding a chapter
+## Adding a lesson
 
 Structured content lives under `src/content/` so later waves do not rebuild the UI.
 
-1. Add the title to `src/content/catalog.ts` (already complete for all 30).
-2. Write `src/content/chapters/chXX-title.ts` exporting a `ChapterContent` object.
-3. Register it in `src/content/index.ts`.
+1. Find the lesson in `src/content/catalog.ts` (already complete for all 80).
+2. Write `src/content/chapters/chXX-title.ts` exporting a `LessonContent` object whose `meta` comes from `getLesson('cXX-lYY')`.
+3. Register it in `src/content/index.ts` and mark the lesson live in the catalog `LIVE_LESSON_IDS` set.
 
 Question helpers are in `src/content/make.ts` (`numeric`, `mc`, `multi`). Use `$...$` for KaTeX.
 
 ## Not in this phase
 
-Accounts / auth, AI-generated unmarked questions, hosting past-paper PDFs, Wave 2–4 full chapter theory/practice bodies (Phase D), and exact official grade boundaries.
+Accounts / auth, AI-generated unmarked questions, hosting past-paper PDFs, remaining lesson theory/practice bodies, and exact official grade boundaries.
 
 ## Stack
 

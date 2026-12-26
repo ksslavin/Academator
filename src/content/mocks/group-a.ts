@@ -4,13 +4,15 @@ import type { MockPaper } from '../../lib/types'
 export const groupMockA: MockPaper = {
   id: 'group-a',
   title: 'Group mock A',
-  subtitle: 'Number focus · Chapters 1–8',
-  focus: 'Place value, directed numbers, factors, fractions, percentages, decimals, indices and standard form. Original questions written for this practice book.',
+  subtitle: 'Part 1 · Chapters 1–5',
+  focus:
+    'Part 1: number, fractions, ratio, percentages, core algebra and graphs. Original questions written for this practice book.',
   durationMinutes: 45,
   questions: [
     numeric({
       id: 'ga-1',
       skill: 'Place value',
+      chapter: 1,
       prompt: 'Write $3.046 \\times 1000$ as an ordinary number.',
       marks: 1,
       answer: '3046',
@@ -19,6 +21,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-2',
       skill: 'Rounding',
+      chapter: 1,
       prompt: 'Round $47\\,382$ to the nearest thousand.',
       marks: 1,
       answer: '47000',
@@ -28,6 +31,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-3',
       skill: 'Directed numbers',
+      chapter: 1,
       prompt: 'Work out $-8 + 13 - 9$.',
       marks: 1,
       answer: '-4',
@@ -36,6 +40,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-4',
       skill: 'Directed numbers',
+      chapter: 1,
       prompt: 'Work out $-6 \\times -4$.',
       marks: 1,
       answer: '24',
@@ -44,6 +49,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-5',
       skill: 'Factors',
+      chapter: 1,
       prompt: 'Find the highest common factor (HCF) of 36 and 54.',
       marks: 2,
       answer: '18',
@@ -55,6 +61,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-6',
       skill: 'Factors',
+      chapter: 1,
       prompt: 'Find the lowest common multiple (LCM) of 8 and 12.',
       marks: 2,
       answer: '24',
@@ -63,6 +70,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-7',
       skill: 'Fractions',
+      chapter: 2,
       prompt: 'Work out $\\dfrac{3}{5} + \\dfrac{1}{4}$.',
       marks: 2,
       answer: '17/20',
@@ -71,6 +79,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-8',
       skill: 'Fractions',
+      chapter: 2,
       prompt: 'Work out $\\dfrac{5}{6} \\div \\dfrac{2}{3}$.',
       marks: 2,
       answer: '5/4',
@@ -80,6 +89,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-9',
       skill: 'Fractions',
+      chapter: 2,
       prompt: 'Find $\\dfrac{3}{8}$ of 96.',
       marks: 2,
       answer: '36',
@@ -88,6 +98,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-10',
       skill: 'Percentages',
+      chapter: 2,
       prompt: 'Work out $35\\%$ of 80.',
       marks: 2,
       answer: '28',
@@ -96,6 +107,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-11',
       skill: 'Percentages',
+      chapter: 2,
       prompt: 'Increase 60 by $15\\%$.',
       marks: 2,
       answer: '69',
@@ -104,6 +116,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-12',
       skill: 'Percentages',
+      chapter: 2,
       prompt: 'After a $20\\%$ decrease a price is £48. What was the original price in pounds?',
       marks: 3,
       answer: '60',
@@ -112,6 +125,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-13',
       skill: 'Decimals',
+      chapter: 2,
       prompt: 'Work out $2.4 \\times 0.15$.',
       marks: 2,
       answer: '0.36',
@@ -120,6 +134,7 @@ export const groupMockA: MockPaper = {
     mc({
       id: 'ga-14',
       skill: 'Decimals',
+      chapter: 2,
       prompt: 'Which number is $3.07$ written to 1 decimal place?',
       marks: 1,
       choices: ['$3.0$', '$3.1$', '$3.07$', '$4.0$'],
@@ -129,6 +144,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-15',
       skill: 'Indices',
+      chapter: 1,
       prompt: 'Work out $2^5$.',
       marks: 1,
       answer: '32',
@@ -137,6 +153,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-16',
       skill: 'Indices',
+      chapter: 1,
       prompt: 'Simplify $3^2 \\times 3^4$. Give your answer as a power of 3, such as $3^6$.',
       marks: 1,
       answer: '3^6',
@@ -147,6 +164,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-17',
       skill: 'Standard form',
+      chapter: 1,
       prompt: 'Write $45\\,000$ in standard form.',
       marks: 2,
       answer: '4.5 x 10^4',
@@ -157,6 +175,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-18',
       skill: 'Standard form',
+      chapter: 1,
       tier: 'H',
       prompt: 'Work out $(3 \\times 10^4) \\times (2 \\times 10^{-2})$. Give your answer in standard form.',
       marks: 2,
@@ -168,6 +187,7 @@ export const groupMockA: MockPaper = {
     multi({
       id: 'ga-19',
       skill: 'Fractions',
+      chapter: 2,
       prompt: 'A 2.4 m plank is cut so that $\\dfrac{3}{8}$ is used for a shelf. The rest is stored.',
       parts: [
         {
@@ -193,6 +213,7 @@ export const groupMockA: MockPaper = {
     numeric({
       id: 'ga-20',
       skill: 'Percentages',
+      chapter: 2,
       tier: 'H',
       prompt: '£1500 is invested at $4\\%$ compound interest for 2 years. What is the value after 2 years, in pounds?',
       marks: 3,
@@ -200,6 +221,56 @@ export const groupMockA: MockPaper = {
       accepted: ['1622.40'],
       tolerance: 0.01,
       solution: ['$1500 \\times 1.04^2 = 1500 \\times 1.0816 = 1622.40$.'],
+    }),
+    numeric({
+      id: 'ga-21',
+      skill: 'Ratio',
+      chapter: 2,
+      prompt: 'Share £84 in the ratio $3:4$. How much is the larger share, in pounds?',
+      marks: 2,
+      answer: '48',
+      solution: ['Total parts $= 7$. One part $= 84 \\div 7 = 12$. Larger share $= 4 \\times 12 = 48$.'],
+    }),
+    numeric({
+      id: 'ga-22',
+      skill: 'Linear equations',
+      chapter: 3,
+      prompt: 'Solve $3x + 5 = 20$.',
+      marks: 2,
+      answer: '5',
+      solution: ['$3x = 15$, so $x = 5$.'],
+    }),
+    numeric({
+      id: 'ga-23',
+      skill: 'Expanding',
+      chapter: 3,
+      prompt: 'Expand $4(2x - 3)$. Write your answer such as 8x-12.',
+      marks: 2,
+      answer: '8x-12',
+      accepted: ['8x - 12'],
+      placeholder: 'e.g. 8x-12',
+      solution: ['$4 \\times 2x = 8x$ and $4 \\times -3 = -12$, so $8x - 12$.'],
+    }),
+    numeric({
+      id: 'ga-24',
+      skill: 'Rearranging',
+      chapter: 4,
+      tier: 'H',
+      prompt: 'Make $x$ the subject of $y = 3x + 2$. Write an expression such as (y-2)/3.',
+      marks: 2,
+      answer: '(y-2)/3',
+      accepted: ['(y - 2)/3'],
+      placeholder: 'e.g. (y-2)/3',
+      solution: ['$y - 2 = 3x$, so $x = \\dfrac{y-2}{3}$.'],
+    }),
+    numeric({
+      id: 'ga-25',
+      skill: 'Linear graphs',
+      chapter: 5,
+      prompt: 'The line $y = 2x + 1$ is drawn. What is the gradient of the line?',
+      marks: 1,
+      answer: '2',
+      solution: ['In $y = mx + c$ the gradient is $m$, so the gradient is 2.'],
     }),
   ],
 }

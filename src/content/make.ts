@@ -1,4 +1,4 @@
-import type { AssessmentObjective, ItemTier, Question, QuestionPart } from '../lib/types'
+import type { AssessmentObjective, CalculatorMode, ItemTier, Question, QuestionPart } from '../lib/types'
 
 type Base = {
   id: string
@@ -7,6 +7,8 @@ type Base = {
   tier?: ItemTier
   ao?: AssessmentObjective
   chapter?: number
+  hint?: string
+  calculator?: CalculatorMode
 }
 
 export function numeric(
@@ -28,6 +30,8 @@ export function numeric(
     marks: options.marks,
     ao: options.ao,
     chapter: options.chapter,
+    hint: options.hint,
+    calculator: options.calculator,
     spec: {
       kind: 'numeric',
       answer: options.answer,
@@ -56,6 +60,8 @@ export function mc(
     marks: options.marks,
     ao: options.ao,
     chapter: options.chapter,
+    hint: options.hint,
+    calculator: options.calculator,
     spec: {
       kind: 'mc',
       choices: options.choices,
@@ -119,6 +125,8 @@ export function multi(
     marks: parts.reduce((sum, part) => sum + part.marks, 0),
     ao: options.ao,
     chapter: options.chapter,
+    hint: options.hint,
+    calculator: options.calculator,
     parts,
   }
 }

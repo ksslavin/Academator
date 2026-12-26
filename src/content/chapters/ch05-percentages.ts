@@ -1,13 +1,13 @@
-import { getChapter } from '../catalog'
+import { getLesson } from '../catalog'
 import { mc, multi, numeric } from '../make'
-import type { ChapterContent } from '../../lib/types'
+import type { LessonContent } from '../../lib/types'
 
-const meta = getChapter(5)!
+const meta = getLesson('c02-l04')!
 
 var a = Math.floor(Math.random() * 100) + 1;
 var b = (Math.floor(Math.random() * 20) + 1)*5;
 
-export const chapter05: ChapterContent = {
+export const chapter05: LessonContent = {
   meta,
   theory: {
     goal: 'Find a percentage of an amount, increase and decrease using multipliers, and reverse a percentage change to recover the original value.',

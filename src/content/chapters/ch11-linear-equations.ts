@@ -1,10 +1,10 @@
-import { getChapter } from '../catalog'
+import { getLesson } from '../catalog'
 import { mc, multi, numeric } from '../make'
-import type { ChapterContent } from '../../lib/types'
+import type { LessonContent } from '../../lib/types'
 
-const meta = getChapter(11)!
+const meta = getLesson('c03-l03')!
 
-export const chapter11: ChapterContent = {
+export const chapter11: LessonContent = {
   meta,
   theory: {
     goal: 'Solve linear equations by balancing both sides, including equations with brackets, unknowns on both sides, and (on Higher) simple fractional equations.',
