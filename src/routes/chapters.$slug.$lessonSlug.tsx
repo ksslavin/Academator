@@ -1,5 +1,5 @@
 import { Link, Outlet, createFileRoute, useRouterState } from '@tanstack/react-router'
-import { getLessonInChapter, lessonVisibleForTier } from '../content/catalog'
+import { getLessonInChapter, lessonVisibleForTier, visibleLessons } from '../content/catalog'
 import { getLiveLesson } from '../content'
 import { useProgress } from '../components/ProgressProvider'
 import { Card, Pill, cn } from '../components/ui'
@@ -33,6 +33,8 @@ function LessonLayout() {
   const { chapter, lesson } = resolved
   const live = getLiveLesson(lesson.id)
   const bars = live ? lessonBars(state, lesson.id, live.practice) : null
+  const visible = visibleLessons(chapter, state.tier)
+  const visibleIndex = visible.findIndex((item) => item.id === lesson.id)
   const tabs = [
     {
       to: '/chapters/$slug/$lessonSlug/theory' as const,
@@ -71,7 +73,7 @@ function LessonLayout() {
     <div className="space-y-5">
       <div className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-          Lesson {lesson.number} of {chapter.lessons.length}
+          Lesson {visibleIndex >= 0 ? visibleIndex + 1 : lesson.number} of {visible.length}
         </p>
         <h2 className="font-serif text-2xl text-slate-900">{lesson.title}</h2>
         <p className="text-slate-700">{lesson.blurb}</p>

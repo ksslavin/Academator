@@ -39,7 +39,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–3 are fully live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–5 are fully live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -60,6 +60,15 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 3 Algebra | Linear equations | 1 |
 | 3 Algebra | Formulae & substitution | 1 |
 | 3 Algebra | Linear & non-linear sequences | 1 |
+| 4 More algebra | Rearranging formulae | 1 |
+| 4 More algebra | Algebraic fractions (Higher) | 1 |
+| 4 More algebra | Surds & rationalising (Higher) | 1 |
+| 4 More algebra | Solving algebraic fraction equations & functions (Higher) | 1 |
+| 5 Graphs | Linear graphs ($y = mx + c$) | 1 |
+| 5 Graphs | Line segments & parallel/perpendicular lines | 1 |
+| 5 Graphs | Real-life graphs & rates of change | 1 |
+| 5 Graphs | Quadratic graphs | 1 |
+| 5 Graphs | Cubic & reciprocal graphs | 1 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 

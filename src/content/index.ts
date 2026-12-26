@@ -14,6 +14,15 @@ import { lessonC03L02 } from './chapters/c03-l02-expanding'
 import { chapter11 } from './chapters/ch11-linear-equations'
 import { lessonC03L04 } from './chapters/c03-l04-formulae'
 import { lessonC03L05 } from './chapters/c03-l05-sequences'
+import { lessonC04L01 } from './chapters/c04-l01-rearranging'
+import { lessonC04L02 } from './chapters/c04-l02-algebraic-fractions'
+import { lessonC04L03 } from './chapters/c04-l03-surds'
+import { lessonC04L04 } from './chapters/c04-l04-functions'
+import { lessonC05L01 } from './chapters/c05-l01-linear-graphs'
+import { lessonC05L02 } from './chapters/c05-l02-line-segments'
+import { lessonC05L03 } from './chapters/c05-l03-real-life-graphs'
+import { lessonC05L04 } from './chapters/c05-l04-quadratic-graphs'
+import { lessonC05L05 } from './chapters/c05-l05-cubic-reciprocal'
 import { EXAMS, getExam, listExams } from './exams'
 import { groupMockA } from './mocks/group-a'
 import type { LessonContent, MockPaper, Question } from '../lib/types'
@@ -34,6 +43,15 @@ const LIVE: Record<string, LessonContent> = {
   'c03-l03': chapter11,
   'c03-l04': lessonC03L04,
   'c03-l05': lessonC03L05,
+  'c04-l01': lessonC04L01,
+  'c04-l02': lessonC04L02,
+  'c04-l03': lessonC04L03,
+  'c04-l04': lessonC04L04,
+  'c05-l01': lessonC05L01,
+  'c05-l02': lessonC05L02,
+  'c05-l03': lessonC05L03,
+  'c05-l04': lessonC05L04,
+  'c05-l05': lessonC05L05,
 }
 
 export function getLiveLesson(id: string): LessonContent | undefined {

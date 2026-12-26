@@ -63,6 +63,15 @@ const LIVE_LESSON_IDS = new Set([
   'c03-l03',
   'c03-l04',
   'c03-l05',
+  'c04-l01',
+  'c04-l02',
+  'c04-l03',
+  'c04-l04',
+  'c05-l01',
+  'c05-l02',
+  'c05-l03',
+  'c05-l04',
+  'c05-l05',
 ])
 
 const DRAFTS: ChapterDraft[] = [
