@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–5 are fully live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–7 are fully live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -83,6 +83,15 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 5 Graphs | Real-life graphs & rates of change | 1 |
 | 5 Graphs | Quadratic graphs | 1 |
 | 5 Graphs | Cubic & reciprocal graphs | 1 |
+| 6 Equations & inequalities | Quadratic equations | 2 |
+| 6 Equations & inequalities | Linear simultaneous equations | 2 |
+| 6 Equations & inequalities | Quadratic simultaneous equations (Higher) | 2 |
+| 6 Equations & inequalities | Linear inequalities | 2 |
+| 7 Angles & trigonometry | Angle facts & parallel lines | 2 |
+| 7 Angles & trigonometry | Polygons & bearings | 2 |
+| 7 Angles & trigonometry | Pythagoras' theorem | 2 |
+| 7 Angles & trigonometry | Right-angled trigonometry (SOHCAHTOA) | 2 |
+| 7 Angles & trigonometry | Exact trig values & 3D trig (Higher) | 2 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 
