@@ -32,6 +32,15 @@ import { lessonC07L02 } from './chapters/c07-l02-polygons-bearings'
 import { lessonC07L03 } from './chapters/c07-l03-pythagoras'
 import { lessonC07L04 } from './chapters/c07-l04-trigonometry'
 import { lessonC07L05 } from './chapters/c07-l05-exact-trig-3d'
+import { lessonC08L01 } from './chapters/c08-l01-perimeter-area-circles'
+import { lessonC08L02 } from './chapters/c08-l02-surface-area'
+import { lessonC08L03 } from './chapters/c08-l03-volume'
+import { lessonC08L04 } from './chapters/c08-l04-cones-spheres-pyramids'
+import { lessonC08L05 } from './chapters/c08-l05-bounds'
+import { lessonC09L01 } from './chapters/c09-l01-transformations'
+import { lessonC09L02 } from './chapters/c09-l02-enlargements'
+import { lessonC09L03 } from './chapters/c09-l03-constructions'
+import { lessonC09L04 } from './chapters/c09-l04-loci-scale'
 import { EXAMS, getExam, listExams } from './exams'
 import { groupMockA } from './mocks/group-a'
 import type { LessonContent, MockPaper, Question } from '../lib/types'
@@ -70,6 +79,15 @@ const LIVE: Record<string, LessonContent> = {
   'c07-l03': lessonC07L03,
   'c07-l04': lessonC07L04,
   'c07-l05': lessonC07L05,
+  'c08-l01': lessonC08L01,
+  'c08-l02': lessonC08L02,
+  'c08-l03': lessonC08L03,
+  'c08-l04': lessonC08L04,
+  'c08-l05': lessonC08L05,
+  'c09-l01': lessonC09L01,
+  'c09-l02': lessonC09L02,
+  'c09-l03': lessonC09L03,
+  'c09-l04': lessonC09L04,
 }
 
 export function getLiveLesson(id: string): LessonContent | undefined {
