@@ -39,17 +39,27 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Wave 1 lessons are live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–3 are fully live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
 | Chapter | Lesson | Part |
 | --- | --- | --- |
+| 1 Number | Integers & place value | 1 |
+| 1 Number | Rounding & estimating | 1 |
 | 1 Number | Factors, multiples, HCF & LCM | 1 |
+| 1 Number | Powers & indices | 1 |
+| 1 Number | Standard form | 1 |
 | 2 Fractions, ratio, percentages & multiplicative reasoning | Fractions | 1 |
+| 2 Fractions, ratio, percentages & multiplicative reasoning | Decimals & FDP conversion | 1 |
 | 2 Fractions, ratio, percentages & multiplicative reasoning | Ratio & sharing | 1 |
 | 2 Fractions, ratio, percentages & multiplicative reasoning | Percentages, growth & decay | 1 |
+| 2 Fractions, ratio, percentages & multiplicative reasoning | Compound measures & direct/inverse proportion | 1 |
+| 3 Algebra | Notation & algebraic indices | 1 |
+| 3 Algebra | Expanding & factorising | 1 |
 | 3 Algebra | Linear equations | 1 |
+| 3 Algebra | Formulae & substitution | 1 |
+| 3 Algebra | Linear & non-linear sequences | 1 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 
