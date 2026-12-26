@@ -1,10 +1,10 @@
-import { getChapter } from '../catalog'
+import { getLesson } from '../catalog'
 import { mc, multi, numeric } from '../make'
-import type { ChapterContent } from '../../lib/types'
+import type { LessonContent } from '../../lib/types'
 
-const meta = getChapter(17)!
+const meta = getLesson('c02-l03')!
 
-export const chapter17: ChapterContent = {
+export const chapter17: LessonContent = {
   meta,
   theory: {
     goal: 'Simplify ratios, share an amount in a given ratio, find one part or the total, and (on Higher) combine two-step ratios.',

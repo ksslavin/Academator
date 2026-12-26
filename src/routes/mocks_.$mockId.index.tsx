@@ -45,6 +45,7 @@ function ExamIntroPage() {
       <Card className="space-y-3">
         <Pill tone="live">Phase C exam</Pill>
         <h1 className="font-serif text-3xl">{exam.title}</h1>
+        <p className="text-sm text-slate-600">{exam.subtitle}</p>
         <p className="text-slate-700">{exam.focus}</p>
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
           <li>Sit papers in order. Later papers unlock after you submit the one before.</li>

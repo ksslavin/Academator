@@ -1,20 +1,34 @@
 export type Tier = 'F' | 'H'
 export type ItemTier = 'F' | 'H' | 'both'
 
-export type BookId = 1 | 2 | 3 | 4 | 5 | 6
+export type PartId = 1 | 2 | 3 | 4
+
+export type LessonMeta = {
+  id: string
+  number: number
+  slug: string
+  title: string
+  chapterId: number
+  live: boolean
+  tier: ItemTier
+  blurb: string
+  skills: string[]
+}
 
 export type ChapterMeta = {
   id: number
   slug: string
   title: string
-  bookId: BookId
+  partId: PartId
   live: boolean
+  higherOnly: boolean
   blurb: string
   skills: string[]
+  lessons: LessonMeta[]
 }
 
-export type BookMeta = {
-  id: BookId
+export type PartMeta = {
+  id: PartId
   title: string
   strand: string
   chapterRange: string
@@ -79,8 +93,8 @@ export type Question = {
   chapter?: number
 }
 
-export type ChapterContent = {
-  meta: ChapterMeta
+export type LessonContent = {
+  meta: LessonMeta
   theory: Theory
   practice: Question[]
   test: {
@@ -88,6 +102,9 @@ export type ChapterContent = {
     questions: Question[]
   }
 }
+
+/** @deprecated Use LessonContent. Kept so existing lesson files stay readable. */
+export type ChapterContent = LessonContent
 
 export type MockPaper = {
   id: string
@@ -195,9 +212,10 @@ export type ExamInProgress = {
 }
 
 export type ProgressState = {
-  version: 1
+  version: 1 | 2
   tier: Tier
   lastChapterId: number | null
+  lastLessonId: string | null
   lastPath: string | null
   chapters: Record<string, ChapterProgress>
   mocks: MockHistoryItem[]

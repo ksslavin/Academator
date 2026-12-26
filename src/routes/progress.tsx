@@ -1,14 +1,24 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { CHAPTERS } from '../content/catalog'
-import { getLiveChapter } from '../content'
+import { CHAPTERS, chapterVisibleForTier, getChapter } from '../content/catalog'
+import { getLiveLesson, livePracticeById } from '../content'
 import { useProgress } from '../components/ProgressProvider'
 import { Bar, Card, Pill, SecondaryButton } from '../components/ui'
-import { STORAGE_KEY, chapterBars, emptyProgress, overallChapterScore } from '../lib/progress'
+import {
+  STORAGE_KEY,
+  chapterBars,
+  emptyProgress,
+  lessonBars,
+  liveVisibleLessons,
+  overallChapterScore,
+} from '../lib/progress'
 
 export const Route = createFileRoute('/progress')({ component: ProgressPage })
 
 function ProgressPage() {
   const { state, update } = useProgress()
+  const practiceById = livePracticeById()
+  const chapters = CHAPTERS.filter((chapter) => chapterVisibleForTier(chapter, state.tier))
+  const liveLessons = liveVisibleLessons(state.tier)
 
   return (
     <div className="space-y-6">
@@ -21,10 +31,9 @@ function ProgressPage() {
 
       <Card>
         <h2 className="font-serif text-2xl">Chapter heatmap</h2>
-        <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-10">
-          {CHAPTERS.map((chapter) => {
-            const live = getLiveChapter(chapter.id)
-            const bars = live ? chapterBars(state, chapter.id, live.practice) : null
+        <div className="mt-4 grid grid-cols-6 gap-2 sm:grid-cols-9">
+          {chapters.map((chapter) => {
+            const bars = chapter.live ? chapterBars(state, chapter.id, practiceById) : null
             const score = bars ? overallChapterScore(bars) : 0
             const tone = !chapter.live
               ? 'bg-stone-200 text-stone-500'
@@ -41,37 +50,35 @@ function ProgressPage() {
                 <span className="text-[10px]">{chapter.live ? `${score}%` : '—'}</span>
               </div>
             )
-            return chapter.live ? (
-              <Link key={chapter.id} to="/chapters/$slug/theory" params={{ slug: chapter.slug }} title={chapter.title}>
+            return (
+              <Link key={chapter.id} to="/chapters/$slug" params={{ slug: chapter.slug }} title={chapter.title}>
                 {inner}
               </Link>
-            ) : (
-              <div key={chapter.id} title={`${chapter.title} (coming soon)`}>
-                {inner}
-              </div>
             )
           })}
         </div>
         <p className="mt-3 text-xs text-slate-500">
-          Live chapters show a blended score from theory, practice and best test. Locked chapters stay grey.
+          Live chapters show a blended score from their live lessons. Locked chapters stay grey.
+          Higher-only chapters appear when Higher is selected.
         </p>
       </Card>
 
       <Card>
-        <h2 className="font-serif text-2xl">Live chapter bars</h2>
+        <h2 className="font-serif text-2xl">Live lesson bars</h2>
         <div className="mt-3 space-y-4">
-          {CHAPTERS.filter((chapter) => chapter.live).map((chapter) => {
-            const live = getLiveChapter(chapter.id)!
-            const bars = chapterBars(state, chapter.id, live.practice)
+          {liveLessons.map((lesson) => {
+            const live = getLiveLesson(lesson.id)!
+            const chapter = getChapter(lesson.chapterId)!
+            const bars = lessonBars(state, lesson.id, live.practice)
             return (
-              <div key={chapter.id}>
+              <div key={lesson.id}>
                 <div className="mb-1 flex justify-between gap-2">
                   <p className="font-medium">
-                    Ch {chapter.id} · {chapter.title}
+                    Ch {chapter.id} · {lesson.title}
                   </p>
                   <Link
-                    to="/chapters/$slug/theory"
-                    params={{ slug: chapter.slug }}
+                    to="/chapters/$slug/$lessonSlug/theory"
+                    params={{ slug: chapter.slug, lessonSlug: lesson.slug }}
                     className="text-sm font-semibold text-teal-800"
                   >
                     Open

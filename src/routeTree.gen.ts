@@ -17,12 +17,18 @@ import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as ChaptersSlugRouteImport } from './routes/chapters.$slug'
 import { Route as MocksMockIdRouteImport } from './routes/mocks_.$mockId'
 import { Route as ChaptersSlugIndexRouteImport } from './routes/chapters.$slug.index'
+import { Route as ChaptersSlugLessonSlugRouteImport } from './routes/chapters.$slug.$lessonSlug'
 import { Route as ChaptersSlugPracticeRouteImport } from './routes/chapters.$slug.practice'
 import { Route as ChaptersSlugResultsRouteImport } from './routes/chapters.$slug.results'
 import { Route as ChaptersSlugTestRouteImport } from './routes/chapters.$slug.test'
 import { Route as ChaptersSlugTheoryRouteImport } from './routes/chapters.$slug.theory'
 import { Route as MocksMockIdIndexRouteImport } from './routes/mocks_.$mockId.index'
 import { Route as MocksMockIdReviewRouteImport } from './routes/mocks_.$mockId.review'
+import { Route as ChaptersSlugLessonSlugIndexRouteImport } from './routes/chapters.$slug.$lessonSlug.index'
+import { Route as ChaptersSlugLessonSlugPracticeRouteImport } from './routes/chapters.$slug.$lessonSlug.practice'
+import { Route as ChaptersSlugLessonSlugResultsRouteImport } from './routes/chapters.$slug.$lessonSlug.results'
+import { Route as ChaptersSlugLessonSlugTestRouteImport } from './routes/chapters.$slug.$lessonSlug.test'
+import { Route as ChaptersSlugLessonSlugTheoryRouteImport } from './routes/chapters.$slug.$lessonSlug.theory'
 import { Route as MocksMockIdSitPaperIdRouteImport } from './routes/mocks_.$mockId.sit.$paperId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +71,11 @@ const ChaptersSlugIndexRoute = ChaptersSlugIndexRouteImport.update({
   path: '/',
   getParentRoute: () => ChaptersSlugRoute,
 } as any)
+const ChaptersSlugLessonSlugRoute = ChaptersSlugLessonSlugRouteImport.update({
+  id: '/$lessonSlug',
+  path: '/$lessonSlug',
+  getParentRoute: () => ChaptersSlugRoute,
+} as any)
 const ChaptersSlugPracticeRoute = ChaptersSlugPracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
@@ -95,6 +106,36 @@ const MocksMockIdReviewRoute = MocksMockIdReviewRouteImport.update({
   path: '/review',
   getParentRoute: () => MocksMockIdRoute,
 } as any)
+const ChaptersSlugLessonSlugIndexRoute =
+  ChaptersSlugLessonSlugIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => ChaptersSlugLessonSlugRoute,
+  } as any)
+const ChaptersSlugLessonSlugPracticeRoute =
+  ChaptersSlugLessonSlugPracticeRouteImport.update({
+    id: '/practice',
+    path: '/practice',
+    getParentRoute: () => ChaptersSlugLessonSlugRoute,
+  } as any)
+const ChaptersSlugLessonSlugResultsRoute =
+  ChaptersSlugLessonSlugResultsRouteImport.update({
+    id: '/results',
+    path: '/results',
+    getParentRoute: () => ChaptersSlugLessonSlugRoute,
+  } as any)
+const ChaptersSlugLessonSlugTestRoute =
+  ChaptersSlugLessonSlugTestRouteImport.update({
+    id: '/test',
+    path: '/test',
+    getParentRoute: () => ChaptersSlugLessonSlugRoute,
+  } as any)
+const ChaptersSlugLessonSlugTheoryRoute =
+  ChaptersSlugLessonSlugTheoryRouteImport.update({
+    id: '/theory',
+    path: '/theory',
+    getParentRoute: () => ChaptersSlugLessonSlugRoute,
+  } as any)
 const MocksMockIdSitPaperIdRoute = MocksMockIdSitPaperIdRouteImport.update({
   id: '/sit/$paperId',
   path: '/sit/$paperId',
@@ -109,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/progress': typeof ProgressRoute
   '/chapters/$slug': typeof ChaptersSlugRouteWithChildren
   '/mocks/$mockId': typeof MocksMockIdRouteWithChildren
+  '/chapters/$slug/$lessonSlug': typeof ChaptersSlugLessonSlugRouteWithChildren
   '/chapters/$slug/practice': typeof ChaptersSlugPracticeRoute
   '/chapters/$slug/results': typeof ChaptersSlugResultsRoute
   '/chapters/$slug/test': typeof ChaptersSlugTestRoute
@@ -116,7 +158,12 @@ export interface FileRoutesByFullPath {
   '/mocks/$mockId/review': typeof MocksMockIdReviewRoute
   '/chapters/$slug/': typeof ChaptersSlugIndexRoute
   '/mocks/$mockId/': typeof MocksMockIdIndexRoute
+  '/chapters/$slug/$lessonSlug/practice': typeof ChaptersSlugLessonSlugPracticeRoute
+  '/chapters/$slug/$lessonSlug/results': typeof ChaptersSlugLessonSlugResultsRoute
+  '/chapters/$slug/$lessonSlug/test': typeof ChaptersSlugLessonSlugTestRoute
+  '/chapters/$slug/$lessonSlug/theory': typeof ChaptersSlugLessonSlugTheoryRoute
   '/mocks/$mockId/sit/$paperId': typeof MocksMockIdSitPaperIdRoute
+  '/chapters/$slug/$lessonSlug/': typeof ChaptersSlugLessonSlugIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -131,7 +178,12 @@ export interface FileRoutesByTo {
   '/mocks/$mockId/review': typeof MocksMockIdReviewRoute
   '/chapters/$slug': typeof ChaptersSlugIndexRoute
   '/mocks/$mockId': typeof MocksMockIdIndexRoute
+  '/chapters/$slug/$lessonSlug/practice': typeof ChaptersSlugLessonSlugPracticeRoute
+  '/chapters/$slug/$lessonSlug/results': typeof ChaptersSlugLessonSlugResultsRoute
+  '/chapters/$slug/$lessonSlug/test': typeof ChaptersSlugLessonSlugTestRoute
+  '/chapters/$slug/$lessonSlug/theory': typeof ChaptersSlugLessonSlugTheoryRoute
   '/mocks/$mockId/sit/$paperId': typeof MocksMockIdSitPaperIdRoute
+  '/chapters/$slug/$lessonSlug': typeof ChaptersSlugLessonSlugIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,6 +194,7 @@ export interface FileRoutesById {
   '/progress': typeof ProgressRoute
   '/chapters/$slug': typeof ChaptersSlugRouteWithChildren
   '/mocks_/$mockId': typeof MocksMockIdRouteWithChildren
+  '/chapters/$slug/$lessonSlug': typeof ChaptersSlugLessonSlugRouteWithChildren
   '/chapters/$slug/practice': typeof ChaptersSlugPracticeRoute
   '/chapters/$slug/results': typeof ChaptersSlugResultsRoute
   '/chapters/$slug/test': typeof ChaptersSlugTestRoute
@@ -149,7 +202,12 @@ export interface FileRoutesById {
   '/mocks_/$mockId/review': typeof MocksMockIdReviewRoute
   '/chapters/$slug/': typeof ChaptersSlugIndexRoute
   '/mocks_/$mockId/': typeof MocksMockIdIndexRoute
+  '/chapters/$slug/$lessonSlug/practice': typeof ChaptersSlugLessonSlugPracticeRoute
+  '/chapters/$slug/$lessonSlug/results': typeof ChaptersSlugLessonSlugResultsRoute
+  '/chapters/$slug/$lessonSlug/test': typeof ChaptersSlugLessonSlugTestRoute
+  '/chapters/$slug/$lessonSlug/theory': typeof ChaptersSlugLessonSlugTheoryRoute
   '/mocks_/$mockId/sit/$paperId': typeof MocksMockIdSitPaperIdRoute
+  '/chapters/$slug/$lessonSlug/': typeof ChaptersSlugLessonSlugIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -161,6 +219,7 @@ export interface FileRouteTypes {
     | '/progress'
     | '/chapters/$slug'
     | '/mocks/$mockId'
+    | '/chapters/$slug/$lessonSlug'
     | '/chapters/$slug/practice'
     | '/chapters/$slug/results'
     | '/chapters/$slug/test'
@@ -168,7 +227,12 @@ export interface FileRouteTypes {
     | '/mocks/$mockId/review'
     | '/chapters/$slug/'
     | '/mocks/$mockId/'
+    | '/chapters/$slug/$lessonSlug/practice'
+    | '/chapters/$slug/$lessonSlug/results'
+    | '/chapters/$slug/$lessonSlug/test'
+    | '/chapters/$slug/$lessonSlug/theory'
     | '/mocks/$mockId/sit/$paperId'
+    | '/chapters/$slug/$lessonSlug/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -183,7 +247,12 @@ export interface FileRouteTypes {
     | '/mocks/$mockId/review'
     | '/chapters/$slug'
     | '/mocks/$mockId'
+    | '/chapters/$slug/$lessonSlug/practice'
+    | '/chapters/$slug/$lessonSlug/results'
+    | '/chapters/$slug/$lessonSlug/test'
+    | '/chapters/$slug/$lessonSlug/theory'
     | '/mocks/$mockId/sit/$paperId'
+    | '/chapters/$slug/$lessonSlug'
   id:
     | '__root__'
     | '/'
@@ -193,6 +262,7 @@ export interface FileRouteTypes {
     | '/progress'
     | '/chapters/$slug'
     | '/mocks_/$mockId'
+    | '/chapters/$slug/$lessonSlug'
     | '/chapters/$slug/practice'
     | '/chapters/$slug/results'
     | '/chapters/$slug/test'
@@ -200,7 +270,12 @@ export interface FileRouteTypes {
     | '/mocks_/$mockId/review'
     | '/chapters/$slug/'
     | '/mocks_/$mockId/'
+    | '/chapters/$slug/$lessonSlug/practice'
+    | '/chapters/$slug/$lessonSlug/results'
+    | '/chapters/$slug/$lessonSlug/test'
+    | '/chapters/$slug/$lessonSlug/theory'
     | '/mocks_/$mockId/sit/$paperId'
+    | '/chapters/$slug/$lessonSlug/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -271,6 +346,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChaptersSlugIndexRouteImport
       parentRoute: typeof ChaptersSlugRoute
     }
+    '/chapters/$slug/$lessonSlug': {
+      id: '/chapters/$slug/$lessonSlug'
+      path: '/$lessonSlug'
+      fullPath: '/chapters/$slug/$lessonSlug'
+      preLoaderRoute: typeof ChaptersSlugLessonSlugRouteImport
+      parentRoute: typeof ChaptersSlugRoute
+    }
     '/chapters/$slug/practice': {
       id: '/chapters/$slug/practice'
       path: '/practice'
@@ -313,6 +395,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MocksMockIdReviewRouteImport
       parentRoute: typeof MocksMockIdRoute
     }
+    '/chapters/$slug/$lessonSlug/': {
+      id: '/chapters/$slug/$lessonSlug/'
+      path: '/'
+      fullPath: '/chapters/$slug/$lessonSlug/'
+      preLoaderRoute: typeof ChaptersSlugLessonSlugIndexRouteImport
+      parentRoute: typeof ChaptersSlugLessonSlugRoute
+    }
+    '/chapters/$slug/$lessonSlug/practice': {
+      id: '/chapters/$slug/$lessonSlug/practice'
+      path: '/practice'
+      fullPath: '/chapters/$slug/$lessonSlug/practice'
+      preLoaderRoute: typeof ChaptersSlugLessonSlugPracticeRouteImport
+      parentRoute: typeof ChaptersSlugLessonSlugRoute
+    }
+    '/chapters/$slug/$lessonSlug/results': {
+      id: '/chapters/$slug/$lessonSlug/results'
+      path: '/results'
+      fullPath: '/chapters/$slug/$lessonSlug/results'
+      preLoaderRoute: typeof ChaptersSlugLessonSlugResultsRouteImport
+      parentRoute: typeof ChaptersSlugLessonSlugRoute
+    }
+    '/chapters/$slug/$lessonSlug/test': {
+      id: '/chapters/$slug/$lessonSlug/test'
+      path: '/test'
+      fullPath: '/chapters/$slug/$lessonSlug/test'
+      preLoaderRoute: typeof ChaptersSlugLessonSlugTestRouteImport
+      parentRoute: typeof ChaptersSlugLessonSlugRoute
+    }
+    '/chapters/$slug/$lessonSlug/theory': {
+      id: '/chapters/$slug/$lessonSlug/theory'
+      path: '/theory'
+      fullPath: '/chapters/$slug/$lessonSlug/theory'
+      preLoaderRoute: typeof ChaptersSlugLessonSlugTheoryRouteImport
+      parentRoute: typeof ChaptersSlugLessonSlugRoute
+    }
     '/mocks_/$mockId/sit/$paperId': {
       id: '/mocks_/$mockId/sit/$paperId'
       path: '/sit/$paperId'
@@ -323,7 +440,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ChaptersSlugLessonSlugRouteChildren {
+  ChaptersSlugLessonSlugPracticeRoute: typeof ChaptersSlugLessonSlugPracticeRoute
+  ChaptersSlugLessonSlugResultsRoute: typeof ChaptersSlugLessonSlugResultsRoute
+  ChaptersSlugLessonSlugTestRoute: typeof ChaptersSlugLessonSlugTestRoute
+  ChaptersSlugLessonSlugTheoryRoute: typeof ChaptersSlugLessonSlugTheoryRoute
+  ChaptersSlugLessonSlugIndexRoute: typeof ChaptersSlugLessonSlugIndexRoute
+}
+
+const ChaptersSlugLessonSlugRouteChildren: ChaptersSlugLessonSlugRouteChildren =
+  {
+    ChaptersSlugLessonSlugPracticeRoute: ChaptersSlugLessonSlugPracticeRoute,
+    ChaptersSlugLessonSlugResultsRoute: ChaptersSlugLessonSlugResultsRoute,
+    ChaptersSlugLessonSlugTestRoute: ChaptersSlugLessonSlugTestRoute,
+    ChaptersSlugLessonSlugTheoryRoute: ChaptersSlugLessonSlugTheoryRoute,
+    ChaptersSlugLessonSlugIndexRoute: ChaptersSlugLessonSlugIndexRoute,
+  }
+
+const ChaptersSlugLessonSlugRouteWithChildren =
+  ChaptersSlugLessonSlugRoute._addFileChildren(
+    ChaptersSlugLessonSlugRouteChildren,
+  )
+
 interface ChaptersSlugRouteChildren {
+  ChaptersSlugLessonSlugRoute: typeof ChaptersSlugLessonSlugRouteWithChildren
   ChaptersSlugPracticeRoute: typeof ChaptersSlugPracticeRoute
   ChaptersSlugResultsRoute: typeof ChaptersSlugResultsRoute
   ChaptersSlugTestRoute: typeof ChaptersSlugTestRoute
@@ -332,6 +472,7 @@ interface ChaptersSlugRouteChildren {
 }
 
 const ChaptersSlugRouteChildren: ChaptersSlugRouteChildren = {
+  ChaptersSlugLessonSlugRoute: ChaptersSlugLessonSlugRouteWithChildren,
   ChaptersSlugPracticeRoute: ChaptersSlugPracticeRoute,
   ChaptersSlugResultsRoute: ChaptersSlugResultsRoute,
   ChaptersSlugTestRoute: ChaptersSlugTestRoute,

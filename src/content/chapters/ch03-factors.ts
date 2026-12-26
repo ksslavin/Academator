@@ -1,13 +1,13 @@
-import { getChapter } from '../catalog'
+import { getLesson } from '../catalog'
 import { mc, multi, numeric } from '../make'
-import type { ChapterContent } from '../../lib/types'
+import type { LessonContent } from '../../lib/types'
 
-const meta = getChapter(3)!
-
-
+const meta = getLesson('c01-l03')!
 
 
-export const chapter03: ChapterContent = {
+
+
+export const chapter03: LessonContent = {
   meta,
   theory: {
     goal: 'WIP',

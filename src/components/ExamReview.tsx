@@ -1,8 +1,9 @@
 import { Link } from '@tanstack/react-router'
+import { getChapter } from '../content/catalog'
 import { questionAnswerLines } from '../lib/answers'
 import { aoBreakdown } from '../lib/exam'
 import { visibleForTier } from '../lib/marking'
-import type { ExamMock, ExamSit, Tier } from '../lib/types'
+import type { ExamMock, ExamSit, Question, Tier } from '../lib/types'
 import { MathText } from './MathText'
 import { SolutionBlock } from './QuestionForm'
 import { Bar, Card, Pill } from './ui'
@@ -30,6 +31,7 @@ export function ExamReview({
     questionResults: sit.papers.flatMap((paper) => paper.result.questionResults),
   }
   const aos = aoBreakdown(allQuestions, combinedResult)
+  const missedChapters = missedChapterLinks(allQuestions, combinedResult.questionResults)
 
   return (
     <div className="space-y-5">
@@ -81,6 +83,31 @@ export function ExamReview({
         </Card>
       ) : null}
 
+      {missedChapters.length > 0 ? (
+        <Card>
+          <h2 className="font-serif text-xl">Revise these next</h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Chapters linked from questions you did not fully score.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {missedChapters.map((chapter) => (
+              <li key={chapter.id} className="flex items-center justify-between gap-3 rounded-xl bg-stone-50 px-3 py-3">
+                <p className="font-medium">
+                  Ch {chapter.id} · {chapter.title}
+                </p>
+                <Link
+                  to="/chapters/$slug"
+                  params={{ slug: chapter.slug }}
+                  className="min-h-11 text-sm font-semibold text-teal-800"
+                >
+                  Open chapter
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      ) : null}
+
       {sit.papers.map((paperSit) => {
         const paper = exam.papers.find((item) => item.id === paperSit.paperId)
         if (!paper) return null
@@ -102,6 +129,15 @@ export function ExamReview({
                     </Pill>
                     <Pill>{question.skill}</Pill>
                     {question.ao ? <Pill tone="muted">AO{question.ao}</Pill> : null}
+                    {question.chapter && getChapter(question.chapter) ? (
+                      <Link
+                        to="/chapters/$slug"
+                        params={{ slug: getChapter(question.chapter)!.slug }}
+                        className="text-xs font-semibold text-teal-800"
+                      >
+                        Ch {question.chapter}
+                      </Link>
+                    ) : null}
                   </div>
                   <div className="mt-2 text-slate-900">
                     <MathText text={question.prompt} />
@@ -135,6 +171,22 @@ export function ExamReview({
       </Link>
     </div>
   )
+}
+
+function missedChapterLinks(
+  questions: Question[],
+  results: Array<{ questionId: string; correct: boolean }>,
+) {
+  const ids = new Set<number>()
+  for (const question of questions) {
+    const marked = results.find((item) => item.questionId === question.id)
+    if (marked && !marked.correct && question.chapter && getChapter(question.chapter)) {
+      ids.add(question.chapter)
+    }
+  }
+  return [...ids]
+    .sort((a, b) => a - b)
+    .map((id) => getChapter(id)!)
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
