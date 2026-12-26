@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–5, 8 and 9 are fully live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–9 are fully live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -83,6 +83,15 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 5 Graphs | Real-life graphs & rates of change | 1 |
 | 5 Graphs | Quadratic graphs | 1 |
 | 5 Graphs | Cubic & reciprocal graphs | 1 |
+| 6 Equations & inequalities | Quadratic equations | 2 |
+| 6 Equations & inequalities | Linear simultaneous equations | 2 |
+| 6 Equations & inequalities | Quadratic simultaneous equations (Higher) | 2 |
+| 6 Equations & inequalities | Linear inequalities | 2 |
+| 7 Angles & trigonometry | Angle facts & parallel lines | 2 |
+| 7 Angles & trigonometry | Polygons & bearings | 2 |
+| 7 Angles & trigonometry | Pythagoras' theorem | 2 |
+| 7 Angles & trigonometry | Right-angled trigonometry (SOHCAHTOA) | 2 |
+| 7 Angles & trigonometry | Exact trig values & 3D trig (Higher) | 2 |
 | 8 Area & volume | Perimeter, 2D area & circles | 2 |
 | 8 Area & volume | Surface area of prisms & cylinders | 2 |
 | 8 Area & volume | Volume of prisms & cylinders | 2 |

@@ -23,6 +23,15 @@ import { lessonC05L02 } from './chapters/c05-l02-line-segments'
 import { lessonC05L03 } from './chapters/c05-l03-real-life-graphs'
 import { lessonC05L04 } from './chapters/c05-l04-quadratic-graphs'
 import { lessonC05L05 } from './chapters/c05-l05-cubic-reciprocal'
+import { lessonC06L01 } from './chapters/c06-l01-quadratics'
+import { lessonC06L02 } from './chapters/c06-l02-simultaneous'
+import { lessonC06L03 } from './chapters/c06-l03-quadratic-simultaneous'
+import { lessonC06L04 } from './chapters/c06-l04-inequalities'
+import { lessonC07L01 } from './chapters/c07-l01-angles'
+import { lessonC07L02 } from './chapters/c07-l02-polygons-bearings'
+import { lessonC07L03 } from './chapters/c07-l03-pythagoras'
+import { lessonC07L04 } from './chapters/c07-l04-trigonometry'
+import { lessonC07L05 } from './chapters/c07-l05-exact-trig-3d'
 import { lessonC08L01 } from './chapters/c08-l01-perimeter-area-circles'
 import { lessonC08L02 } from './chapters/c08-l02-surface-area'
 import { lessonC08L03 } from './chapters/c08-l03-volume'
@@ -61,6 +70,15 @@ const LIVE: Record<string, LessonContent> = {
   'c05-l03': lessonC05L03,
   'c05-l04': lessonC05L04,
   'c05-l05': lessonC05L05,
+  'c06-l01': lessonC06L01,
+  'c06-l02': lessonC06L02,
+  'c06-l03': lessonC06L03,
+  'c06-l04': lessonC06L04,
+  'c07-l01': lessonC07L01,
+  'c07-l02': lessonC07L02,
+  'c07-l03': lessonC07L03,
+  'c07-l04': lessonC07L04,
+  'c07-l05': lessonC07L05,
   'c08-l01': lessonC08L01,
   'c08-l02': lessonC08L02,
   'c08-l03': lessonC08L03,
