@@ -47,7 +47,23 @@ type ChapterDraft = {
   lessons: LessonDraft[]
 }
 
-const LIVE_LESSON_IDS = new Set(['c01-l03', 'c02-l01', 'c02-l03', 'c02-l04', 'c03-l03'])
+const LIVE_LESSON_IDS = new Set([
+  'c01-l01',
+  'c01-l02',
+  'c01-l03',
+  'c01-l04',
+  'c01-l05',
+  'c02-l01',
+  'c02-l02',
+  'c02-l03',
+  'c02-l04',
+  'c02-l05',
+  'c03-l01',
+  'c03-l02',
+  'c03-l03',
+  'c03-l04',
+  'c03-l05',
+])
 
 const DRAFTS: ChapterDraft[] = [
   {
