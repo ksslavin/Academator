@@ -1,0 +1,11 @@
+# TanStack Start on Netlify Functions (free-tier default).
+# The Vite plugin writes static assets to dist/client and the SSR
+# function plus deploy config under .netlify/. Do not add a SPA
+# fallback redirect; the generated function handles app routes.
+
+[build]
+  command = "npm run build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "22"
