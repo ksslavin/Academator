@@ -8,7 +8,7 @@ type Piece =
 
 function splitPieces(input: string): Piece[] {
   const pieces: Piece[] = []
-  const regex = /(<svg[\s\S]*?<\/svg>|\$\$[\s\S]+?\$\$|\$[^$]+?\$|\*\*[^*]+?\*\*)/g
+  const regex = /(<svg[\s\S]*?<\/svg>|\$\$[\s\S]+?\$\$|\$[^$]+?\$|\*\*[^*]+?\*\*)/gi
   let last = 0
   let match: RegExpExecArray | null
   while ((match = regex.exec(input))) {
@@ -16,7 +16,7 @@ function splitPieces(input: string): Piece[] {
       pieces.push({ type: 'text', value: input.slice(last, match.index) })
     }
     const token = match[0]
-    if (token.startsWith('<svg')) {
+    if (token.slice(0, 4).toLowerCase() === '<svg') {
       pieces.push({ type: 'svg', value: token })
     } else if (token.startsWith('$$')) {
       pieces.push({ type: 'math', value: token.slice(2, -2), display: true })

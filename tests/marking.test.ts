@@ -70,6 +70,20 @@ describe('simplest-form fraction marking', () => {
   })
 })
 
+describe('probability fractions in simplest form', () => {
+  it('rejects unsimplified probability answers from Chapter 17', () => {
+    const lesson = liveLessonsForChapter(17).find((item) => item.meta.id === 'c17-l01')
+    const question = lesson?.practice.find((item) => item.id === 'ssp-p2')
+    assert.ok(question?.spec && question.spec.kind === 'numeric')
+    assert.equal(question.spec.simplestForm, true)
+    assert.equal(markSpec('4/10', question.spec), false)
+    assert.equal(markSpec('2/5', question.spec), true)
+    assert.equal(markSpec('2 / 5', question.spec), true)
+    assert.equal(markQuestion(question, { 'ssp-p2': '4/10' }).correct, false)
+    assert.equal(markQuestion(question, { 'ssp-p2': '2/5' }).correct, true)
+  })
+})
+
 describe('mixed numbers in simplest form', () => {
   const mixed: NumericSpec = {
     kind: 'numeric',
@@ -132,7 +146,7 @@ describe('content audit for simplest-form flags', () => {
 
   function collectSpecs() {
     const rows: Array<{ id: string; prompt: string; spec: NumericSpec }> = []
-    for (let chapterId = 1; chapterId <= 16; chapterId += 1) {
+    for (let chapterId = 1; chapterId <= 18; chapterId += 1) {
       for (const lesson of liveLessonsForChapter(chapterId)) {
         for (const question of [...lesson.practice, ...lesson.test.questions]) {
           for (const part of flattenParts(question)) {

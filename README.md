@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–16 are live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–18 are live.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -130,6 +130,15 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 16 Interpreting & representing data | Bar, pie & stem-and-leaf charts | 4 |
 | 16 Interpreting & representing data | Scatter graphs & correlation | 4 |
 | 16 Interpreting & representing data | Time series & sampling | 4 |
+| 17 Probability | Single-event probability & sample space | 4 |
+| 17 Probability | Relative frequency & expected outcomes | 4 |
+| 17 Probability | Tree diagrams | 4 |
+| 17 Probability | Venn diagrams & set notation | 4 |
+| 17 Probability | Two-way tables & frequency trees | 4 |
+| 18 Further statistics | Cumulative frequency | 4 |
+| 18 Further statistics | Box plots & comparing distributions | 4 |
+| 18 Further statistics | Histograms with unequal widths (Higher) | 4 |
+| 18 Further statistics | Stratified sampling & capture–recapture (Higher) | 4 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 
