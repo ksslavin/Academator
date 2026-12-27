@@ -170,7 +170,28 @@ function numericEqual(
   return Math.abs(nA - nB) <= tolerance + 1e-9
 }
 
+function parseColumnVector(value: string): [number, number] | null {
+  const compact = value.trim().replace(/\s+/g, '')
+  const match = compact.match(/^\(?(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)\)?$/)
+  if (!match) return null
+  const x = Number(match[1])
+  const y = Number(match[2])
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return null
+  return [x, y]
+}
+
+function vectorsMatch(user: string, expected: string): boolean {
+  const a = parseColumnVector(user)
+  const b = parseColumnVector(expected)
+  if (!a || !b) return false
+  return a[0] === b[0] && a[1] === b[1]
+}
+
 function matchesSpecValue(user: string, spec: Extract<AnswerSpec, { kind: 'numeric' }>): boolean {
+  if (parseColumnVector(spec.answer) || (spec.accepted ?? []).some((alt) => parseColumnVector(alt))) {
+    if (vectorsMatch(user, spec.answer)) return true
+    return (spec.accepted ?? []).some((alt) => vectorsMatch(user, alt) || numericEqual(user, alt))
+  }
   const simplest = Boolean(spec.simplestForm) && expectedNeedsSimplestNumericForm(spec.answer)
   if (simplest && !userAnswerInSimplestForm(user, spec.answer)) {
     return false

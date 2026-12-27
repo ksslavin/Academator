@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–14 are live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–16 are live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -122,6 +122,14 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 14 Proportion & graphs | Inverse proportion & graphs | 3 |
 | 14 Proportion & graphs | Exponential growth & decay (Higher) | 3 |
 | 14 Proportion & graphs | Gradients of curves & rates of change (Higher) | 3 |
+| 15 Vectors & geometric proof | Column vectors | 4 |
+| 15 Vectors & geometric proof | Vector geometry & ratios (Higher) | 4 |
+| 15 Vectors & geometric proof | Parallel vectors & collinearity (Higher) | 4 |
+| 15 Vectors & geometric proof | Geometric proof with vectors (Higher) | 4 |
+| 16 Interpreting & representing data | Averages & range | 4 |
+| 16 Interpreting & representing data | Bar, pie & stem-and-leaf charts | 4 |
+| 16 Interpreting & representing data | Scatter graphs & correlation | 4 |
+| 16 Interpreting & representing data | Time series & sampling | 4 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 

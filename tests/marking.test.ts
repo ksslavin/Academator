@@ -132,7 +132,7 @@ describe('content audit for simplest-form flags', () => {
 
   function collectSpecs() {
     const rows: Array<{ id: string; prompt: string; spec: NumericSpec }> = []
-    for (let chapterId = 1; chapterId <= 14; chapterId += 1) {
+    for (let chapterId = 1; chapterId <= 16; chapterId += 1) {
       for (const lesson of liveLessonsForChapter(chapterId)) {
         for (const question of [...lesson.practice, ...lesson.test.questions]) {
           for (const part of flattenParts(question)) {
@@ -200,6 +200,27 @@ describe('content audit for simplest-form flags', () => {
       broken.map((row) => `${row.id}:${row.spec.answer}`),
       [],
     )
+  })
+})
+
+describe('column vector marking', () => {
+  const vector: NumericSpec = {
+    kind: 'numeric',
+    answer: '(3, -2)',
+    accepted: ['3,-2'],
+  }
+
+  it('accepts bracketed and comma-separated column vectors', () => {
+    assert.equal(markSpec('(3, -2)', vector), true)
+    assert.equal(markSpec('(3,-2)', vector), true)
+    assert.equal(markSpec('3, -2', vector), true)
+    assert.equal(markSpec('3,-2', vector), true)
+  })
+
+  it('rejects a swapped or incomplete vector', () => {
+    assert.equal(markSpec('(-2, 3)', vector), false)
+    assert.equal(markSpec('(3, 2)', vector), false)
+    assert.equal(markSpec('3', vector), false)
   })
 })
 
