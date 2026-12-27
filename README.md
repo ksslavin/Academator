@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–9 are fully live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–12 are fully live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -101,6 +101,18 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 9 Transformations & constructions | Enlargements & combined transformations | 2 |
 | 9 Transformations & constructions | Ruler-and-compass constructions | 2 |
 | 9 Transformations & constructions | Loci, scale drawings & maps | 2 |
+| 10 Similarity & congruence | Congruence criteria | 3 |
+| 10 Similarity & congruence | Similar shapes & scale factors | 3 |
+| 10 Similarity & congruence | Area & volume scale factors (Higher) | 3 |
+| 10 Similarity & congruence | Geometric proof with similarity & congruence | 3 |
+| 11 More trigonometry | Sine rule (Higher) | 3 |
+| 11 More trigonometry | Cosine rule (Higher) | 3 |
+| 11 More trigonometry | Area of a triangle (½ ab sin C) (Higher) | 3 |
+| 11 More trigonometry | Trig graphs & equations (Higher) | 3 |
+| 12 Circle theorems | Angles at the centre, semicircle & same segment (Higher) | 3 |
+| 12 Circle theorems | Cyclic quadrilaterals & tangents (Higher) | 3 |
+| 12 Circle theorems | Alternate segment theorem (Higher) | 3 |
+| 12 Circle theorems | Circle proofs & equation of a circle (Higher) | 3 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 
