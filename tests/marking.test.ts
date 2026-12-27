@@ -217,6 +217,27 @@ describe('content audit for simplest-form flags', () => {
   })
 })
 
+describe('column vector marking', () => {
+  const vector: NumericSpec = {
+    kind: 'numeric',
+    answer: '(3, -2)',
+    accepted: ['3,-2'],
+  }
+
+  it('accepts bracketed and comma-separated column vectors', () => {
+    assert.equal(markSpec('(3, -2)', vector), true)
+    assert.equal(markSpec('(3,-2)', vector), true)
+    assert.equal(markSpec('3, -2', vector), true)
+    assert.equal(markSpec('3,-2', vector), true)
+  })
+
+  it('rejects a swapped or incomplete vector', () => {
+    assert.equal(markSpec('(-2, 3)', vector), false)
+    assert.equal(markSpec('(3, 2)', vector), false)
+    assert.equal(markSpec('3', vector), false)
+  })
+})
+
 describe('markQuestion aggregation', () => {
   it('awards marks only when the simplest-form answer is reduced', () => {
     const question = numericQuestion('demo', simplest)

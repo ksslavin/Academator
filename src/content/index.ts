@@ -62,6 +62,14 @@ import { lessonC14L01 } from './chapters/c14-l01-direct-proportion-graphs'
 import { lessonC14L02 } from './chapters/c14-l02-inverse-proportion-graphs'
 import { lessonC14L03 } from './chapters/c14-l03-exponential'
 import { lessonC14L04 } from './chapters/c14-l04-rates-of-change'
+import { lessonC15L01 } from './chapters/c15-l01-column-vectors'
+import { lessonC15L02 } from './chapters/c15-l02-vector-geometry'
+import { lessonC15L03 } from './chapters/c15-l03-parallel-collinear'
+import { lessonC15L04 } from './chapters/c15-l04-vector-proof'
+import { lessonC16L01 } from './chapters/c16-l01-averages-range'
+import { lessonC16L02 } from './chapters/c16-l02-charts'
+import { lessonC16L03 } from './chapters/c16-l03-scatter-correlation'
+import { lessonC16L04 } from './chapters/c16-l04-time-series-sampling'
 import { lessonC17L01 } from './chapters/c17-l01-single-event-probability'
 import { lessonC17L02 } from './chapters/c17-l02-relative-frequency'
 import { lessonC17L03 } from './chapters/c17-l03-tree-diagrams'
@@ -139,6 +147,14 @@ const LIVE: Record<string, LessonContent> = {
   'c14-l02': lessonC14L02,
   'c14-l03': lessonC14L03,
   'c14-l04': lessonC14L04,
+  'c15-l01': lessonC15L01,
+  'c15-l02': lessonC15L02,
+  'c15-l03': lessonC15L03,
+  'c15-l04': lessonC15L04,
+  'c16-l01': lessonC16L01,
+  'c16-l02': lessonC16L02,
+  'c16-l03': lessonC16L03,
+  'c16-l04': lessonC16L04,
   'c17-l01': lessonC17L01,
   'c17-l02': lessonC17L02,
   'c17-l03': lessonC17L03,

@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–14 and 17–18 are live; Chapters 15 and 16 are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–18 are live.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -122,6 +122,14 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 14 Proportion & graphs | Inverse proportion & graphs | 3 |
 | 14 Proportion & graphs | Exponential growth & decay (Higher) | 3 |
 | 14 Proportion & graphs | Gradients of curves & rates of change (Higher) | 3 |
+| 15 Vectors & geometric proof | Column vectors | 4 |
+| 15 Vectors & geometric proof | Vector geometry & ratios (Higher) | 4 |
+| 15 Vectors & geometric proof | Parallel vectors & collinearity (Higher) | 4 |
+| 15 Vectors & geometric proof | Geometric proof with vectors (Higher) | 4 |
+| 16 Interpreting & representing data | Averages & range | 4 |
+| 16 Interpreting & representing data | Bar, pie & stem-and-leaf charts | 4 |
+| 16 Interpreting & representing data | Scatter graphs & correlation | 4 |
+| 16 Interpreting & representing data | Time series & sampling | 4 |
 | 17 Probability | Single-event probability & sample space | 4 |
 | 17 Probability | Relative frequency & expected outcomes | 4 |
 | 17 Probability | Tree diagrams | 4 |
