@@ -41,6 +41,18 @@ import { lessonC09L01 } from './chapters/c09-l01-transformations'
 import { lessonC09L02 } from './chapters/c09-l02-enlargements'
 import { lessonC09L03 } from './chapters/c09-l03-constructions'
 import { lessonC09L04 } from './chapters/c09-l04-loci-scale'
+import { lessonC10L01 } from './chapters/c10-l01-congruence'
+import { lessonC10L02 } from './chapters/c10-l02-similar-shapes'
+import { lessonC10L03 } from './chapters/c10-l03-area-volume-scale'
+import { lessonC10L04 } from './chapters/c10-l04-geometric-proof'
+import { lessonC11L01 } from './chapters/c11-l01-sine-rule'
+import { lessonC11L02 } from './chapters/c11-l02-cosine-rule'
+import { lessonC11L03 } from './chapters/c11-l03-triangle-area'
+import { lessonC11L04 } from './chapters/c11-l04-trig-graphs'
+import { lessonC12L01 } from './chapters/c12-l01-centre-semicircle-segment'
+import { lessonC12L02 } from './chapters/c12-l02-cyclic-tangents'
+import { lessonC12L03 } from './chapters/c12-l03-alternate-segment'
+import { lessonC12L04 } from './chapters/c12-l04-circle-proofs-equation'
 import { lessonC13L01 } from './chapters/c13-l01-graphical-solutions'
 import { lessonC13L02 } from './chapters/c13-l02-quadratic-turning-points'
 import { lessonC13L03 } from './chapters/c13-l03-graph-transformations'
@@ -97,6 +109,18 @@ const LIVE: Record<string, LessonContent> = {
   'c09-l02': lessonC09L02,
   'c09-l03': lessonC09L03,
   'c09-l04': lessonC09L04,
+  'c10-l01': lessonC10L01,
+  'c10-l02': lessonC10L02,
+  'c10-l03': lessonC10L03,
+  'c10-l04': lessonC10L04,
+  'c11-l01': lessonC11L01,
+  'c11-l02': lessonC11L02,
+  'c11-l03': lessonC11L03,
+  'c11-l04': lessonC11L04,
+  'c12-l01': lessonC12L01,
+  'c12-l02': lessonC12L02,
+  'c12-l03': lessonC12L03,
+  'c12-l04': lessonC12L04,
   'c13-l01': lessonC13L01,
   'c13-l02': lessonC13L02,
   'c13-l03': lessonC13L03,

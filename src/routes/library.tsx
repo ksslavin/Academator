@@ -24,7 +24,7 @@ function Library() {
         <h1 className="font-serif text-4xl">Library</h1>
         <p className="mt-2 max-w-2xl text-slate-700">
           {visible.length} chapters across four parts
-          {state.tier === 'H' ? ', with 80 lessons' : ''}. Chapters 1–9, 13 and 14 are live, with every
+          {state.tier === 'H' ? ', with 80 lessons' : ''}. Chapters 1–14 are live, with every
           live lesson playable. Other titles are listed so you can see the map.
         </p>
         <p className="mt-2 text-sm text-slate-600">
