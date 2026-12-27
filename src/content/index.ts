@@ -62,6 +62,15 @@ import { lessonC14L01 } from './chapters/c14-l01-direct-proportion-graphs'
 import { lessonC14L02 } from './chapters/c14-l02-inverse-proportion-graphs'
 import { lessonC14L03 } from './chapters/c14-l03-exponential'
 import { lessonC14L04 } from './chapters/c14-l04-rates-of-change'
+import { lessonC17L01 } from './chapters/c17-l01-single-event-probability'
+import { lessonC17L02 } from './chapters/c17-l02-relative-frequency'
+import { lessonC17L03 } from './chapters/c17-l03-tree-diagrams'
+import { lessonC17L04 } from './chapters/c17-l04-venn-diagrams'
+import { lessonC17L05 } from './chapters/c17-l05-two-way-tables'
+import { lessonC18L01 } from './chapters/c18-l01-cumulative-frequency'
+import { lessonC18L02 } from './chapters/c18-l02-box-plots'
+import { lessonC18L03 } from './chapters/c18-l03-histograms'
+import { lessonC18L04 } from './chapters/c18-l04-stratified-capture'
 import { EXAMS, getExam, listExams } from './exams'
 import { groupMockA } from './mocks/group-a'
 import type { LessonContent, MockPaper, Question } from '../lib/types'
@@ -130,6 +139,15 @@ const LIVE: Record<string, LessonContent> = {
   'c14-l02': lessonC14L02,
   'c14-l03': lessonC14L03,
   'c14-l04': lessonC14L04,
+  'c17-l01': lessonC17L01,
+  'c17-l02': lessonC17L02,
+  'c17-l03': lessonC17L03,
+  'c17-l04': lessonC17L04,
+  'c17-l05': lessonC17L05,
+  'c18-l01': lessonC18L01,
+  'c18-l02': lessonC18L02,
+  'c18-l03': lessonC18L03,
+  'c18-l04': lessonC18L04,
 }
 
 export function getLiveLesson(id: string): LessonContent | undefined {

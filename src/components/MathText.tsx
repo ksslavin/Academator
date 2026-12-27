@@ -4,10 +4,11 @@ type Piece =
   | { type: 'text'; value: string }
   | { type: 'math'; value: string; display: boolean }
   | { type: 'bold'; value: string }
+  | { type: 'svg'; value: string }
 
 function splitPieces(input: string): Piece[] {
   const pieces: Piece[] = []
-  const regex = /(\$\$[\s\S]+?\$\$|\$[^$]+?\$|\*\*[^*]+?\*\*)/g
+  const regex = /(<svg[\s\S]*?<\/svg>|\$\$[\s\S]+?\$\$|\$[^$]+?\$|\*\*[^*]+?\*\*)/gi
   let last = 0
   let match: RegExpExecArray | null
   while ((match = regex.exec(input))) {
@@ -15,7 +16,9 @@ function splitPieces(input: string): Piece[] {
       pieces.push({ type: 'text', value: input.slice(last, match.index) })
     }
     const token = match[0]
-    if (token.startsWith('$$')) {
+    if (token.slice(0, 4).toLowerCase() === '<svg') {
+      pieces.push({ type: 'svg', value: token })
+    } else if (token.startsWith('$$')) {
       pieces.push({ type: 'math', value: token.slice(2, -2), display: true })
     } else if (token.startsWith('$')) {
       pieces.push({ type: 'math', value: token.slice(1, -1), display: false })
@@ -58,6 +61,15 @@ export function MathText({
               key={index}
               className={piece.display ? 'block my-2 overflow-x-auto' : 'inline'}
               dangerouslySetInnerHTML={{ __html: renderMath(piece.value, piece.display) }}
+            />
+          )
+        }
+        if (piece.type === 'svg') {
+          return (
+            <span
+              key={index}
+              className="my-3 block overflow-x-auto"
+              dangerouslySetInnerHTML={{ __html: piece.value }}
             />
           )
         }
