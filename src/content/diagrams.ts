@@ -209,10 +209,11 @@ export function scatterGraph(options: {
   yMax: number
   xLabel: string
   yLabel: string
+  xTick?: number
+  yTick?: number
   line?: { x1: number; y1: number; x2: number; y2: number }
 }): string {
   const width = 340
-  const height = 240
   const left = 46
   const bottom = 196
   const top = 36
@@ -226,16 +227,32 @@ export function scatterGraph(options: {
   const line = options.line
     ? `<line x1="${sx(options.line.x1)}" y1="${sy(options.line.y1)}" x2="${sx(options.line.x2)}" y2="${sy(options.line.y2)}" stroke="${ROSE}" stroke-width="2" />`
     : ''
+  const xStep = options.xTick ?? options.xMax / 5
+  const yStep = options.yTick ?? options.yMax / 5
+  const xTicks = Array.from({ length: Math.floor(options.xMax / xStep) + 1 }, (_, index) => index * xStep)
+    .map((value) => {
+      const x = sx(value)
+      return `<line x1="${x}" y1="${bottom}" x2="${x}" y2="${bottom + 4}" stroke="${INK}" /><text x="${x}" y="${bottom + 16}" fill="${SLATE}" font-size="10" font-family="Georgia, serif" text-anchor="middle">${value}</text>`
+    })
+    .join('')
+  const yTicks = Array.from({ length: Math.floor(options.yMax / yStep) + 1 }, (_, index) => index * yStep)
+    .map((value) => {
+      const y = sy(value)
+      return `<line x1="${left - 4}" y1="${y}" x2="${left}" y2="${y}" stroke="${INK}" /><line x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}" stroke="${GRID}" /><text x="${left - 6}" y="${y + 3}" fill="${SLATE}" font-size="10" font-family="Georgia, serif" text-anchor="end">${value}</text>`
+    })
+    .join('')
   const inner = `
     <text x="${width / 2}" y="22" fill="${INK}" font-size="13" font-family="Georgia, serif" text-anchor="middle">${options.title}</text>
+    ${yTicks}
+    ${xTicks}
     <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="${INK}" />
     <line x1="${left}" y1="${bottom}" x2="${left + plotW}" y2="${bottom}" stroke="${INK}" />
     ${dots}
     ${line}
-    <text x="${left + plotW / 2}" y="226" fill="${SLATE}" font-size="11" font-family="Georgia, serif" text-anchor="middle">${options.xLabel}</text>
+    <text x="${left + plotW / 2}" y="232" fill="${SLATE}" font-size="11" font-family="Georgia, serif" text-anchor="middle">${options.xLabel}</text>
     <text x="14" y="${(top + bottom) / 2}" fill="${SLATE}" font-size="11" font-family="Georgia, serif" transform="rotate(-90 14 ${(top + bottom) / 2})">${options.yLabel}</text>
   `
-  return wrap(width, height, options.title, inner)
+  return wrap(width, 248, options.title, inner)
 }
 
 export function timeSeriesChart(options: {
@@ -244,6 +261,7 @@ export function timeSeriesChart(options: {
   values: number[]
   yMax: number
   yLabel: string
+  yTick?: number
 }): string {
   const width = 350
   const height = 230
@@ -262,11 +280,19 @@ export function timeSeriesChart(options: {
   const dots = points
     .map(
       (point) =>
-        `<circle cx="${point.x}" cy="${point.y}" r="3.5" fill="${TEAL}" /><text x="${point.x}" y="${bottom + 16}" fill="${INK}" font-size="10" font-family="Georgia, serif" text-anchor="middle">${point.label}</text>`,
+        `<circle cx="${point.x}" cy="${point.y}" r="3.5" fill="${TEAL}" /><text x="${point.x}" y="${point.y - 8}" fill="${INK}" font-size="9" font-family="Georgia, serif" text-anchor="middle">${point.value}</text><text x="${point.x}" y="${bottom + 16}" fill="${INK}" font-size="10" font-family="Georgia, serif" text-anchor="middle">${point.label}</text>`,
     )
+    .join('')
+  const yStep = options.yTick ?? options.yMax / 5
+  const yTicks = Array.from({ length: Math.floor(options.yMax / yStep) + 1 }, (_, index) => index * yStep)
+    .map((value) => {
+      const y = bottom - (value / options.yMax) * plotH
+      return `<line x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}" stroke="${GRID}" /><text x="${left - 6}" y="${y + 3}" fill="${SLATE}" font-size="10" font-family="Georgia, serif" text-anchor="end">${value}</text>`
+    })
     .join('')
   const inner = `
     <text x="${width / 2}" y="22" fill="${INK}" font-size="13" font-family="Georgia, serif" text-anchor="middle">${options.title}</text>
+    ${yTicks}
     <line x1="${left}" y1="${top}" x2="${left}" y2="${bottom}" stroke="${INK}" />
     <line x1="${left}" y1="${bottom}" x2="${left + plotW}" y2="${bottom}" stroke="${INK}" />
     <polyline points="${polyline}" fill="none" stroke="${TEAL}" stroke-width="2.2" />

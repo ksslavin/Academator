@@ -11,6 +11,7 @@ const cafeSales = timeSeriesChart({
   values: [420, 400, 360, 310, 270, 240, 220, 230],
   yMax: 500,
   yLabel: 'Drinks sold',
+  yTick: 50,
 })
 
 const visitors = timeSeriesChart({
@@ -19,6 +20,7 @@ const visitors = timeSeriesChart({
   values: [18, 26, 34, 20, 19, 28, 36, 22],
   yMax: 40,
   yLabel: 'Visitors, thousands',
+  yTick: 5,
 })
 
 export const lessonC16L04: LessonContent = {

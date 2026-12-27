@@ -11,6 +11,8 @@ const revisionScatter = scatterGraph({
   yLabel: 'Test mark',
   xMax: 10,
   yMax: 50,
+  xTick: 1,
+  yTick: 5,
   points: [
     { x: 1, y: 18 },
     { x: 2, y: 22 },
@@ -31,6 +33,8 @@ const priceScatter = scatterGraph({
   yLabel: 'Value in pounds',
   xMax: 10,
   yMax: 200,
+  xTick: 1,
+  yTick: 20,
   points: [
     { x: 1, y: 180 },
     { x: 2, y: 160 },
