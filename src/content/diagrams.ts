@@ -265,10 +265,10 @@ export function timeSeriesChart(options: {
 }): string {
   const width = 350
   const height = 230
-  const left = 42
+  const left = 52
   const bottom = 186
   const top = 36
-  const plotW = 280
+  const plotW = 270
   const plotH = bottom - top
   const step = plotW / Math.max(options.values.length - 1, 1)
   const points = options.values.map((value, index) => {
@@ -278,10 +278,11 @@ export function timeSeriesChart(options: {
   })
   const polyline = points.map((point) => `${point.x},${point.y}`).join(' ')
   const dots = points
-    .map(
-      (point) =>
-        `<circle cx="${point.x}" cy="${point.y}" r="3.5" fill="${TEAL}" /><text x="${point.x}" y="${point.y - 8}" fill="${INK}" font-size="9" font-family="Georgia, serif" text-anchor="middle">${point.value}</text><text x="${point.x}" y="${bottom + 16}" fill="${INK}" font-size="10" font-family="Georgia, serif" text-anchor="middle">${point.label}</text>`,
-    )
+    .map((point, index) => {
+      const labelX = index === 0 ? point.x + 12 : point.x
+      const anchor = index === 0 ? 'start' : 'middle'
+      return `<circle cx="${point.x}" cy="${point.y}" r="3.5" fill="${TEAL}" /><text x="${labelX}" y="${point.y - 8}" fill="${INK}" font-size="9" font-family="Georgia, serif" text-anchor="${anchor}">${point.value}</text><text x="${point.x}" y="${bottom + 16}" fill="${INK}" font-size="10" font-family="Georgia, serif" text-anchor="middle">${point.label}</text>`
+    })
     .join('')
   const yStep = options.yTick ?? options.yMax / 5
   const yTicks = Array.from({ length: Math.floor(options.yMax / yStep) + 1 }, (_, index) => index * yStep)
