@@ -53,7 +53,7 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 
 **Home** — continue last chapter, **Revise these next**, next recommended test, Foundation / Higher switch.
 
-**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–12 are fully live; the rest are visible but locked.
+**Library** — four parts and all 18 chapter titles, with lesson lists and theory / practice / test bars. Chapters 1–14 are live; the rest are visible but locked.
 
 **Live lessons** (theory, 12–20 practice questions, 15–20 mark timed test):
 
@@ -113,6 +113,15 @@ Each chapter lists 4–5 lessons. Higher-only lessons, and Higher-only chapters 
 | 12 Circle theorems | Cyclic quadrilaterals & tangents (Higher) | 3 |
 | 12 Circle theorems | Alternate segment theorem (Higher) | 3 |
 | 12 Circle theorems | Circle proofs & equation of a circle (Higher) | 3 |
+| 13 Equations & graphs | Solving equations graphically | 3 |
+| 13 Equations & graphs | Quadratic turning points & sketching | 3 |
+| 13 Equations & graphs | Graph transformations (Higher) | 3 |
+| 13 Equations & graphs | Velocity–time gradients & areas (Higher) | 3 |
+| 13 Equations & graphs | Iteration (Higher) | 3 |
+| 14 Proportion & graphs | Direct proportion & graphs | 3 |
+| 14 Proportion & graphs | Inverse proportion & graphs | 3 |
+| 14 Proportion & graphs | Exponential growth & decay (Higher) | 3 |
+| 14 Proportion & graphs | Gradients of curves & rates of change (Higher) | 3 |
 
 Each live lesson has **Theory · Practice · Test** tabs. A chapter with several live lessons, such as Chapter 2, keeps locked lessons on the same chapter page. Practice marks instantly and shows a full solution. The lesson test is about 20 minutes, marked on submit, then shows marks, percent, grade band (1–3 / 4–5 / 6–7 / 8–9), skill breakdown, and a link back to theory.
 

@@ -53,6 +53,15 @@ import { lessonC12L01 } from './chapters/c12-l01-centre-semicircle-segment'
 import { lessonC12L02 } from './chapters/c12-l02-cyclic-tangents'
 import { lessonC12L03 } from './chapters/c12-l03-alternate-segment'
 import { lessonC12L04 } from './chapters/c12-l04-circle-proofs-equation'
+import { lessonC13L01 } from './chapters/c13-l01-graphical-solutions'
+import { lessonC13L02 } from './chapters/c13-l02-quadratic-turning-points'
+import { lessonC13L03 } from './chapters/c13-l03-graph-transformations'
+import { lessonC13L04 } from './chapters/c13-l04-velocity-time'
+import { lessonC13L05 } from './chapters/c13-l05-iteration'
+import { lessonC14L01 } from './chapters/c14-l01-direct-proportion-graphs'
+import { lessonC14L02 } from './chapters/c14-l02-inverse-proportion-graphs'
+import { lessonC14L03 } from './chapters/c14-l03-exponential'
+import { lessonC14L04 } from './chapters/c14-l04-rates-of-change'
 import { EXAMS, getExam, listExams } from './exams'
 import { groupMockA } from './mocks/group-a'
 import type { LessonContent, MockPaper, Question } from '../lib/types'
@@ -112,6 +121,15 @@ const LIVE: Record<string, LessonContent> = {
   'c12-l02': lessonC12L02,
   'c12-l03': lessonC12L03,
   'c12-l04': lessonC12L04,
+  'c13-l01': lessonC13L01,
+  'c13-l02': lessonC13L02,
+  'c13-l03': lessonC13L03,
+  'c13-l04': lessonC13L04,
+  'c13-l05': lessonC13L05,
+  'c14-l01': lessonC14L01,
+  'c14-l02': lessonC14L02,
+  'c14-l03': lessonC14L03,
+  'c14-l04': lessonC14L04,
 }
 
 export function getLiveLesson(id: string): LessonContent | undefined {
